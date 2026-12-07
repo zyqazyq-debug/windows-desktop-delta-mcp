@@ -17,7 +17,7 @@
   "stopped": "已停止",
   "error": "启动失败",
   "starting_hint": "正在准备桌面工具。",
-  "ready_hint": "最小化可继续运行，关闭窗口将停止服务。",
+  "ready_hint": "最小化可继续运行。停止服务后可更改操作权限，关闭窗口将停止服务。",
   "stopping_hint": "正在释放端口。",
   "stopped_hint": "可以修改端口后重新启动。",
   "invalid_port": "请输入 1 到 65535 之间的端口号。",
@@ -30,5 +30,15 @@
   "copied_url": "已复制连接地址。",
   "copied_prompt": "已复制提示词，可粘贴到 AI 客户端。",
   "copied_cli": "已复制 Codex 命令。",
-  "prompt": "请把 Windows Desktop Delta 添加到当前 AI 客户端，服务名称用 windows-desktop-delta，传输方式选 Streamable HTTP。\n{url}\n连接后请列出工具，确认 desktop_overview 和 inspect_window 可用。"
+  "prompt": "请把 Windows Desktop Delta 添加到当前 AI 客户端，服务名称用 windows-desktop-delta，传输方式选 Streamable HTTP。\n{url}\n连接后请列出工具，确认 desktop_overview 和 inspect_window 可用。",
+  "allow_actions": "允许桌面操作",
+  "export_label": "导出文档",
+  "choose_export": "选择文件",
+  "clear_export": "清除",
+  "export_error": "无法读取此文件。请选择 HTML 或含正文的 DCWriter XML 导出文件，最大 16 MiB。",
+  "export_ready": "所选文档已可按段读取。",
+  "export_cleared": "已清除所选文档。",
+  "save_access_error": "本次操作权限设置未保存。",
+  "read_scope": "此连接为只读，可用 find_controls 在已有快照中查找。",
+  "control_scope": "此连接允许按需调用桌面操作工具。"
 }

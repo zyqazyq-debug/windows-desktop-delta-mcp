@@ -17,7 +17,7 @@
   "stopped": "Stopped",
   "error": "Startup failed",
   "starting_hint": "Preparing desktop tools.",
-  "ready_hint": "Minimize to keep the server running. Close this window to stop it.",
+  "ready_hint": "Minimize to keep running. Stop the server to change access. Closing this window stops the server.",
   "stopping_hint": "Releasing the port.",
   "stopped_hint": "You can change the port before restarting.",
   "invalid_port": "Enter a port number between 1 and 65535.",
@@ -30,5 +30,15 @@
   "copied_url": "Server URL copied.",
   "copied_prompt": "Prompt copied. Paste it into your AI client.",
   "copied_cli": "Codex command copied.",
-  "prompt": "Add Windows Desktop Delta to this AI client as windows-desktop-delta. Use Streamable HTTP at this URL.\n{url}\nConnect and list the tools. Confirm that desktop_overview and inspect_window are available."
+  "prompt": "Add Windows Desktop Delta to this AI client as windows-desktop-delta. Use Streamable HTTP at this URL.\n{url}\nConnect and list the tools. Confirm that desktop_overview and inspect_window are available.",
+  "allow_actions": "Allow desktop actions",
+  "export_label": "Document export",
+  "choose_export": "Choose file",
+  "clear_export": "Clear",
+  "export_error": "Choose a readable HTML or DCWriter XML export with a document body (up to 16 MiB).",
+  "export_ready": "The selected document is ready to read.",
+  "export_cleared": "Document selection cleared.",
+  "save_access_error": "The access preference could not be saved.",
+  "read_scope": "This connection is read-only. Use find_controls to search an existing snapshot.",
+  "control_scope": "This connection permits desktop actions when needed."
 }

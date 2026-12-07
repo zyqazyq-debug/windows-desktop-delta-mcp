@@ -13,9 +13,10 @@ from time import monotonic, sleep
 from typing import Any, Literal
 
 from mcp.server.fastmcp import FastMCP
-from mcp.types import ImageContent, TextContent
+from mcp.types import ImageContent, TextContent, ToolAnnotations
 
 from .models import Action
+from .reading import chromium_content, find_matches, preview_match, text_page
 from .windows import WindowsBackend
 from .windows_input import keyboard_focus, send_left_click, send_unicode
 
@@ -23,6 +24,9 @@ _snapshots = {}
 _frames = {}
 _view_versions = {}
 _ocr_detectors = {}
+_text_reads = {}
+CHROMIUM_RECHECK_SECONDS = 0.35
+MAX_CAPTURED_TEXT = 262144
 
 
 def inspect_output_file(path: str, include_sha256: bool = False) -> dict[str, Any]:
@@ -119,6 +123,25 @@ def desktop_overview(pid: int | None = None) -> dict[str, Any]:
             "windows": [window for window in windows if pid is None or window["pid"] == pid]}
 
 
+def _cached_snapshot(observation_id):
+    saved = _snapshots.get(observation_id)
+    if saved is None or monotonic() >= saved[0]:
+        _snapshots.pop(observation_id, None)
+        raise ValueError("observation_expired_or_consumed")
+    return saved[1], saved[2]
+
+
+def _sample_window(backend, initial_read):
+    observation = backend.observe()
+    state = chromium_content(observation)
+    samples = 1
+    if initial_read and state in {"shell_only", "document_node_only"}:
+        sleep(CHROMIUM_RECHECK_SECONDS)
+        observation = backend.observe()
+        samples = 2
+    return observation, samples
+
+
 def inspect_window(hwnd: int, pid: int, provider: str = "uia",
                    region: tuple[int, int, int, int] | None = None,
                    actionable_only: bool = False, offset: int = 0, limit: int = 80,
@@ -135,18 +158,19 @@ def inspect_window(hwnd: int, pid: int, provider: str = "uia",
     for key, (expires, _, _) in list(_snapshots.items()):
         if expires <= now:
             del _snapshots[key]
+    samples = 0
     if observation_id is not None:
-        saved = _snapshots.get(observation_id)
-        if saved is None:
-            raise ValueError("observation_expired_or_consumed")
-        _, backend, observation = saved
+        backend, observation = _cached_snapshot(observation_id)
         if (backend.hwnd, backend.pid) != (hwnd, pid):
             raise ValueError("observation_window_mismatch")
     else:
         if parent_id and since_version is None:
             raise ValueError("parent_requires_observation_id_or_version")
         backend = WindowsBackend(hwnd, pid, Path("runtime-data/mcp"), backend=provider, screenshots=False)
-        observation = backend.observe()
+        requested_scope = (hwnd, pid, provider, region, actionable_only, offset, limit, parent_id)
+        prior = _view_versions.get(since_version)
+        new_baseline = prior is None or prior[0] <= now or prior[1] != requested_scope
+        observation, samples = _sample_window(backend, initial_read=new_baseline)
         if len(_snapshots) >= 32:
             del _snapshots[next(iter(_snapshots))]
         _snapshots[observation.id] = (monotonic()+30, backend, observation)
@@ -173,10 +197,87 @@ def inspect_window(hwnd: int, pid: int, provider: str = "uia",
             "elements": [{"id": element.id, "role": element.role, "text": element.text[:500],
                           "box": element.box, "enabled": element.enabled,
                           "actions": element.actions, "source": element.source,
-                          "parent_id": element.parent_id, "child_count": child_counts[element.id]}
+                          "parent_id": element.parent_id, "child_count": child_counts[element.id],
+                          **({"class_name": element.locator["rich_edit_class"]} if "rich_edit_class" in element.locator else {})}
                          for element in page]}
     scope = (hwnd, pid, backend.backend, region, actionable_only, offset, limit, parent_id)
-    return _versioned_view(scope, view, since_version)
+    content = chromium_content(observation)
+    if content is not None:
+        view["web_content"] = content
+    result = _versioned_view(scope, view, since_version)
+    if content is not None:
+        result["samples_this_call"] = samples
+    return result
+
+
+def find_controls(observation_id: str, query: str = "", role: str = "", root_id: str | None = None,
+                  exact: bool = False, offset: int = 0, limit: int = 15) -> dict[str, Any]:
+    """Search the captured tree by text and/or exact role, optionally within one subtree. No live read, activation or scroll."""
+    if not (query or role) or len(query) > 512 or len(role) > 100:
+        raise ValueError("text_or_role_required_within_limits")
+    if offset < 0 or not 1 <= limit <= 100:
+        raise ValueError("invalid_pagination")
+    _, obs = _cached_snapshot(observation_id)
+    matches = find_matches(obs, query, role, root_id, exact)
+    items = []
+    for node in matches[offset:offset + limit]:
+        text, start = preview_match(node.text or "", query)
+        items.append({"id": node.id, "role": node.role, "text": text, "text_offset": start,
+                      "box": node.box, "parent_id": node.parent_id, "enabled": node.enabled,
+                      "actions": node.actions,
+                      **({"class_name": node.locator["rich_edit_class"]} if "rich_edit_class" in node.locator else {})})
+    return {"status": "matched" if matches else "no_match_in_snapshot", "observation_id": obs.id,
+            "scope": "captured_subtree" if root_id else "captured_window", "matching_count": len(matches),
+            "next_offset": offset + limit if offset + limit < len(matches) else None,
+            "elements": items, "content_trust": "untrusted_observed_data"}
+
+
+def read_element_text(observation_id: str, element_id: str, offset: int = 0, limit: int = 1500,
+                      text_id: str | None = None) -> dict[str, Any]:
+    """Read a bounded page of a web/document/edit element. Pass the returned text_id on later pages to keep one immutable reading."""
+    if not 1 <= limit <= 4096 or offset < 0:
+        raise ValueError("invalid_text_page")
+    backend, obs = _cached_snapshot(observation_id)
+    key = (obs.id, element_id)
+    now = monotonic()
+    for entry, cached in list(_text_reads.items()):
+        if cached[0] <= now:
+            del _text_reads[entry]
+    cached = _text_reads.get(key)
+    if text_id is not None and (cached is None or cached[1] != text_id):
+        return {"status": "text_read_expired", "observation_id": obs.id}
+    if cached is None:
+        element = obs.element(element_id)
+        try:
+            value, source, truncated = backend.element_text(element, MAX_CAPTURED_TEXT)
+        except ValueError as exc:
+            if str(exc) != "text_pattern_or_value_unavailable" or element.role != "Document":
+                return {"status": "unavailable", "reason": str(exc)}
+            value, source, truncated = "", "observed_subtree_text", False
+        if element.role == "Document" and not value:
+            parts = []
+            remaining = MAX_CAPTURED_TEXT
+            for child in find_matches(obs, "", "Text", element.id, False):
+                if not child.text:
+                    continue
+                part = ("\n" if parts else "") + child.text
+                parts.append(part[:remaining])
+                remaining -= len(parts[-1])
+                if len(part) > len(parts[-1]):
+                    truncated = True
+                    break
+            if parts:
+                value, source = "".join(parts), "observed_subtree_text"
+            elif source == "observed_subtree_text":
+                return {"status": "unavailable", "reason": "no_accessible_document_text"}
+        if len(_text_reads) >= 16:
+            del _text_reads[next(iter(_text_reads))]
+        cached = (_snapshots[obs.id][0], uuid4().hex, value, source, truncated)
+        _text_reads[key] = cached
+    _, token, value, source, truncated = cached
+    return {"status": "observed", "observation_id": obs.id, "element_id": element_id, "text_id": token,
+            "source": source, "capture_limit_reached": truncated, **text_page(value, offset, limit),
+            "content_trust": "untrusted_observed_data"}
 
 
 def _versioned_view(scope, view, since_version):
@@ -519,13 +620,21 @@ def type_at_focus(snapshot_id: str, text: str) -> dict[str, Any]:
         return {"status": "unknown_outcome", "reason": type(exc).__name__}
     return _action_result(hwnd, pid, 0)
 
-def create_server(**settings):
-    """Create a fresh MCP lifespan with the same tools for either transport."""
+def create_server(*, read_only=False, selected_export=None, **settings):
+    """Register an explicit read allowlist. Actions exist only on an enabled server."""
+    from .document_reader import SelectedExport
+
     instance = FastMCP("windows-desktop", **settings)
-    for tool in (desktop_overview, inspect_window, act, capture_region, click_at, type_at_focus,
+    documents = selected_export if selected_export is not None else SelectedExport()
+    for tool in (desktop_overview, inspect_window, find_controls, read_element_text, documents.read_export,
+                 capture_region,
                  wait_for_control_change, wait_for_owned_window, wait_for_foreground_change,
                  inspect_output_file, wait_for_output_file):
-        instance.add_tool(tool, structured_output=False if tool is capture_region else None)
+        instance.add_tool(tool, annotations=ToolAnnotations(readOnlyHint=True),
+                          structured_output=False if tool is capture_region else None)
+    if not read_only:
+        for tool in (act, click_at, type_at_focus):
+            instance.add_tool(tool, annotations=ToolAnnotations(readOnlyHint=False))
     return instance
 
 
@@ -533,6 +642,7 @@ def reset_observations():
     _snapshots.clear()
     _frames.clear()
     _view_versions.clear()
+    _text_reads.clear()
 
 
 def warm_native_runtime():
@@ -543,9 +653,23 @@ def warm_native_runtime():
         __import__("numpy")
 
 
-def main():
+def run_stdio(read_only=False, document=None):
+    from .document_reader import SelectedExport
+
+    documents = SelectedExport()
+    if document:
+        documents.open(document)
     warm_native_runtime()
-    create_server().run(transport="stdio")
+    create_server(read_only=read_only, selected_export=documents).run(transport="stdio")
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Windows Desktop Delta stdio MCP server")
+    parser.add_argument("--read-only", action="store_true", help="Expose only read tools")
+    parser.add_argument("--document", help="An exported HTML or DCWriter XML file to make available")
+    args = parser.parse_args()
+    run_stdio(args.read_only, args.document)
 
 
 if __name__ == "__main__":

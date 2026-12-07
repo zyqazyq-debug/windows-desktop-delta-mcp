@@ -6,8 +6,47 @@ UIA pattern operations do not imply keyboard focus. No arbitrary key injection i
 from pathlib import Path
 import ctypes
 import os
+import re
 
 from .models import Element, Observation, uid, digest
+
+
+def _rich_edit_class(name):
+    # Windows Forms appends an implementation suffix to its native RichEdit class.
+    return bool(re.fullmatch(r"(?:windowsforms\d+\.)?richedit(?:\d+[aw]?|d2d(?:pt)?)?(?:\.app\..*)?",
+                             name or "", re.IGNORECASE))
+
+
+def _native_rich_text(hwnd, root_hwnd, process_id, max_chars):
+    from ctypes import wintypes
+    import win32con
+    import win32gui
+    import win32process
+
+    if (not win32gui.IsWindow(hwnd) or win32gui.GetAncestor(hwnd, win32con.GA_ROOT) != root_hwnd
+            or win32process.GetWindowThreadProcessId(hwnd)[1] != process_id
+            or not _rich_edit_class(win32gui.GetClassName(hwnd))):
+        raise ValueError("element_no_longer_in_window")
+    if win32gui.GetWindowLong(hwnd, win32con.GWL_STYLE) & win32con.ES_PASSWORD:
+        raise ValueError("protected_text")
+    buffer = ctypes.create_unicode_buffer(max_chars + 2)
+    length = ctypes.c_size_t()
+    send = ctypes.windll.user32.SendMessageTimeoutW
+    send.argtypes = (wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+                     wintypes.UINT, wintypes.UINT, ctypes.POINTER(ctypes.c_size_t))
+    send.restype = wintypes.LPARAM
+    ok = send(hwnd, win32con.WM_GETTEXT, len(buffer), ctypes.addressof(buffer),
+              win32con.SMTO_ABORTIFHUNG | win32con.SMTO_BLOCK, 1200, ctypes.byref(length))
+    if not ok:
+        raise ValueError("native_text_unavailable")
+    return _bounded_text(buffer.value, max_chars)
+
+
+def _bounded_text(value, max_chars):
+    # UI Automation counts UTF-16 units. Discard an incomplete pair at the boundary.
+    encoded = value.encode("utf-16-le", errors="surrogatepass")
+    boundary = 2 * max_chars
+    return encoded[:boundary].decode("utf-16-le", errors="ignore"), len(encoded) > boundary
 
 
 def _provider_identity(info):
@@ -69,16 +108,35 @@ class WindowsBackend:
                 continue
             r = control.rectangle()
             role = getattr(info, "control_type", None) or control.friendly_class_name()
+            native_class = info.class_name if native else ""
+            rich_edit = _rich_edit_class(native_class)
             actions = []
-            text = control.window_text()
+            protected = False
+            if rich_edit:
+                import win32con
+                import win32gui
+                protected = bool(win32gui.GetWindowLong(native, win32con.GWL_STYLE) & win32con.ES_PASSWORD)
+            elif self.backend == "uia" and role in {"Edit", "Document", "ComboBox"}:
+                try:
+                    protected = bool(info.element.CurrentIsPassword)
+                except Exception:
+                    pass
+            elif self.backend == "win32" and role == "Edit":
+                import win32con
+                protected = bool(control.style() & win32con.ES_PASSWORD)
+            text = "" if protected else (control.window_text() or "")
+            text_source = "control_name"
             try:
                 if self.backend == "uia":
                     value = control.iface_value
-                    text = value.CurrentValue
+                    if not protected:
+                        text = value.CurrentValue or ""
+                        text_source = "uia_value"
                     if not value.CurrentIsReadOnly and role in {"Edit", "ComboBox"}:
                         actions.append("set_text")
-                elif role == "Edit":
+                elif self.backend == "win32" and role == "Edit":
                     actions.append("set_text")
+                    text_source = "win32_text"
             except Exception:
                 pass
             try:
@@ -90,10 +148,13 @@ class WindowsBackend:
             except Exception:
                 pass
             wrappers[key] = control
+            locator = {"handle": native, "protected": protected, "automation_id": getattr(info, "automation_id", "")}
+            if rich_edit:
+                locator.update(rich_edit_class=native_class, process_id=control.process_id())
             elements.append(Element(key, role, text,
                 (r.left-rect.left, r.top-rect.top, r.right-rect.left, r.bottom-rect.top),
-                self.backend, actions, control.is_enabled(), locator={"handle": control.handle,
-                "automation_id": getattr(info, "automation_id", "")}))
+                self.backend, actions, control.is_enabled(), text_source=text_source,
+                locator=locator))
         provider_keys = {}
         for key, wrapper in wrappers.items():
             identity = _provider_identity(wrapper.element_info)
@@ -154,7 +215,39 @@ class WindowsBackend:
         self._wrappers = wrappers
         return Observation(f"windows:{self.pid}:{self.hwnd}", width, height, elements,
             {"origin_screen_pixels": [rect.left, rect.top], "backend": self.backend,
-             "capture": self.capture_mode, "title": root.window_text()}, shot)
+             "capture": self.capture_mode, "title": root.window_text(), "window_class": root.class_name()}, shot)
+
+    def element_text(self, element, max_chars):
+        """Read text from this captured provider element without changing its selection or focus."""
+        if element.locator.get("protected"):
+            raise ValueError("protected_text")
+        wrapper = self._wrappers[element.id]
+        if self.backend == "uia":
+            self.root()
+            try:
+                if wrapper.element_info.element.CurrentIsPassword:
+                    raise ValueError("protected_text")
+                pattern = wrapper.iface_text
+            except ValueError:
+                raise
+            except Exception:
+                pattern = None
+            if pattern is not None:
+                try:
+                    raw = pattern.DocumentRange.GetText(max_chars + 1) or ""
+                except Exception as exc:
+                    raise ValueError("text_provider_unavailable") from exc
+                value, truncated = _bounded_text(raw, max_chars)
+                return value, "uia_text_pattern", truncated
+        if element.locator.get("rich_edit_class"):
+            value, truncated = _native_rich_text(element.locator["handle"], self.hwnd,
+                                                 element.locator["process_id"], max_chars)
+            return value, "native_rich_edit", truncated
+        # The observation already captured this value. A label alone is not document text.
+        if element.text_source in {"uia_value", "win32_text"} or element.role in {"Text", "Static"}:
+            value, truncated = _bounded_text(element.text or "", max_chars)
+            return value, element.text_source or "control_name", truncated
+        raise ValueError("text_pattern_or_value_unavailable")
 
     def execute(self, action, before):
         self.root()

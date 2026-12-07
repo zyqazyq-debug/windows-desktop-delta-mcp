@@ -17,7 +17,7 @@
   "stopped": "À l’arrêt",
   "error": "Échec du démarrage",
   "starting_hint": "Préparation des outils du bureau.",
-  "ready_hint": "Réduisez la fenêtre pour laisser le serveur en marche. Fermez-la pour l’arrêter.",
+  "ready_hint": "Réduisez la fenêtre pour laisser le serveur actif. Arrêtez-le pour changer l’accès. Fermer la fenêtre arrête le serveur.",
   "stopping_hint": "Libération du port.",
   "stopped_hint": "Vous pouvez changer de port avant de redémarrer.",
   "invalid_port": "Saisissez un numéro de port entre 1 et 65535.",
@@ -30,5 +30,15 @@
   "copied_url": "URL du serveur copiée.",
   "copied_prompt": "Consigne copiée. Collez-la dans votre client IA.",
   "copied_cli": "Commande Codex copiée.",
-  "prompt": "Ajoute Windows Desktop Delta à ce client IA sous le nom windows-desktop-delta. Utilise le transport Streamable HTTP et l’adresse suivante.\n{url}\nConnecte-toi, liste les outils et vérifie que desktop_overview et inspect_window sont disponibles."
+  "prompt": "Ajoute Windows Desktop Delta à ce client IA sous le nom windows-desktop-delta. Utilise le transport Streamable HTTP et l’adresse suivante.\n{url}\nConnecte-toi, liste les outils et vérifie que desktop_overview et inspect_window sont disponibles.",
+  "allow_actions": "Autoriser les actions",
+  "export_label": "Document exporté",
+  "choose_export": "Choisir un fichier",
+  "clear_export": "Effacer",
+  "export_error": "Choisissez un export HTML ou XML DCWriter contenant le corps du document (16 Mio maximum).",
+  "export_ready": "Le document sélectionné est prêt à être lu.",
+  "export_cleared": "Sélection du document effacée.",
+  "save_access_error": "Le réglage d’accès n’a pas pu être enregistré.",
+  "read_scope": "Cette connexion est en lecture seule. Utilise find_controls pour rechercher dans un instantané existant.",
+  "control_scope": "Cette connexion autorise les actions sur le bureau selon les besoins."
 }

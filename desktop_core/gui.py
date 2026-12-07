@@ -3,11 +3,12 @@ import argparse
 import os
 import sys
 import tkinter as tk
-from tkinter import ttk
+from tkinter import filedialog, ttk
 
 from .i18n import CHOICES, LANGUAGES, catalog, system_language
 from .local_service import DEFAULT_PORT, LocalService
 from .settings import read_setting, write_setting
+from .document_reader import SelectedExport
 
 
 BG = "#f4f6f7"
@@ -31,16 +32,22 @@ def read_port():
 
 
 class ServiceWindow:
-    def __init__(self, root, port):
+    def __init__(self, root, port, allow_actions=None, document=None):
         self.root = root
         self.service = None
         self.closing = False
         self.last_state = None
         self.feedback_timer = None
+        self.documents = SelectedExport()
+        self.selected_name = tk.StringVar()
+        self.startup_document = document
+        self.allow_actions = tk.BooleanVar(value=read_setting("allow-actions") == "1"
+                                           if allow_actions is None else allow_actions)
         preference = read_setting("language")
         self.preference = preference if preference in CHOICES else "auto"
         self.labels = {key: tk.StringVar() for key in ("subtitle", "language", "port", "address",
-                       "prompt_title", "copy_url", "copy_prompt", "copy_cli")}
+                       "prompt_title", "copy_url", "copy_prompt", "copy_cli", "allow_actions",
+                       "export_label", "choose_export", "clear_export")}
         self.port = tk.StringVar(value=str(port))
         self.address = tk.StringVar()
         self.state = tk.StringVar()
@@ -82,13 +89,26 @@ class ServiceWindow:
         self.port_box = ttk.Entry(panel, textvariable=self.port, font=(MONO, 11),
                                   width=8, style="Delta.TEntry")
         self.port_box.grid(row=1, column=1, sticky="w", padx=10)
+        self.access_box = ttk.Checkbutton(panel, textvariable=self.labels["allow_actions"],
+                                          variable=self.allow_actions, command=self.save_access)
+        self.access_box.grid(row=1, column=2, sticky="w")
         tk.Label(panel, textvariable=self.labels["address"], bg=PANEL, fg=MUTED).grid(row=2, column=0, sticky="w")
-        self.url_box = ttk.Entry(panel, textvariable=self.address, state="readonly", width=32,
+        self.url_box = ttk.Entry(panel, textvariable=self.address, state="readonly", width=38,
                                  font=(MONO, 11), style="Delta.TEntry")
         self.url_box.grid(row=2, column=1, sticky="ew", padx=(10, 12))
         self.copy_url = ttk.Button(panel, textvariable=self.labels["copy_url"], command=lambda: self.copy("url"),
                                    style="Delta.TButton")
         self.copy_url.grid(row=2, column=2)
+        tk.Label(panel, textvariable=self.labels["export_label"], bg=PANEL, fg=MUTED).grid(
+            row=3, column=0, sticky="w", pady=(9, 0))
+        ttk.Entry(panel, textvariable=self.selected_name, state="readonly", style="Delta.TEntry").grid(
+            row=3, column=1, sticky="ew", padx=(10, 12), pady=(9, 0))
+        file_bar = tk.Frame(panel, bg=PANEL)
+        file_bar.grid(row=3, column=2, pady=(9, 0))
+        ttk.Button(file_bar, textvariable=self.labels["choose_export"], command=self.choose_document).pack(side="left")
+        self.clear_button = ttk.Button(file_bar, textvariable=self.labels["clear_export"],
+                                       command=self.clear_document, state="disabled")
+        self.clear_button.pack(side="left", padx=(3, 0))
 
         connect = tk.Frame(page, bg=BG)
         connect.grid(row=3, sticky="nsew", pady=(18, 0))
@@ -96,7 +116,7 @@ class ServiceWindow:
         connect.rowconfigure(1, weight=1)
         tk.Label(connect, textvariable=self.labels["prompt_title"], bg=BG, fg=INK,
                  font=(FONT, 12, "bold")).grid(sticky="w")
-        self.prompt_box = tk.Text(connect, height=6, width=57, wrap="word", padx=12, pady=10,
+        self.prompt_box = tk.Text(connect, height=8, width=57, wrap="word", padx=12, pady=10,
                                   relief="flat", bg=PANEL, fg=INK, highlightthickness=1,
                                   highlightbackground="#cad3d6", highlightcolor=ACCENT,
                                   spacing1=2, font=(FONT, 10), state="disabled")
@@ -117,6 +137,32 @@ class ServiceWindow:
         self.change_language()
         self.start()
         root.after(120, self.refresh)
+
+    def save_access(self):
+        if not write_setting("allow-actions", "1" if self.allow_actions.get() else "0"):
+            self.feedback.set(self.strings["save_access_error"])
+
+    def choose_document(self):
+        path = filedialog.askopenfilename(parent=self.root, title=self.strings["choose_export"],
+                                          filetypes=[(self.strings["export_label"], "*.xml *.html *.htm")])
+        if path:
+            self.load_document(path)
+
+    def load_document(self, path):
+        try:
+            descriptor = self.documents.open(path)
+        except (OSError, ValueError, SyntaxError, LookupError, RecursionError):
+            self.feedback.set(self.strings["export_error"])
+            return
+        self.selected_name.set(descriptor["name"])
+        self.clear_button.configure(state="normal")
+        self.feedback.set(self.strings["export_ready"])
+
+    def clear_document(self):
+        self.documents.clear()
+        self.selected_name.set("")
+        self.clear_button.configure(state="disabled")
+        self.feedback.set(self.strings["export_cleared"])
 
     def change_language(self, event=None):
         if event is not None:
@@ -150,7 +196,7 @@ class ServiceWindow:
             self.feedback.set(self.strings["invalid_port"])
             self.port_box.focus_set()
             return
-        self.service = LocalService(port)
+        self.service = LocalService(port, self.allow_actions.get(), self.documents)
         self.service.start()
         self.last_state = None
         self.render("starting")
@@ -186,13 +232,15 @@ class ServiceWindow:
         self.state.set(self.strings[state])
         self.state_label.configure(fg=ERROR if state == "error" else ACCENT if ready else MUTED)
         self.port_box.configure(state="normal" if idle else "readonly")
+        self.access_box.configure(state="normal" if idle else "disabled")
         self.toggle.configure(text=self.strings["start" if idle else "stop"],
                               state="disabled" if state == "stopping" else "normal")
         self.address.set(self.service.url if ready else "")
         self.prompt_box.configure(state="normal")
         self.prompt_box.delete("1.0", "end")
         if ready:
-            self.prompt_box.insert("1.0", self.strings["prompt"].format(url=self.service.url))
+            access = self.strings["control_scope" if self.service.allow_actions else "read_scope"]
+            self.prompt_box.insert("1.0", self.strings["prompt"].format(url=self.service.url) + "\n" + access)
         self.prompt_box.configure(state="disabled")
         for button in (self.copy_url, self.copy_prompt, self.copy_cli):
             button.configure(state="normal" if ready else "disabled")
@@ -204,6 +252,9 @@ class ServiceWindow:
             if not write_setting("port", str(self.service.port)):
                 message = self.strings["save_port_error"]
         self.feedback.set(message)
+        if ready and self.startup_document:
+            path, self.startup_document = self.startup_document, None
+            self.load_document(path)
 
     def copy(self, kind):
         if not self.service or not self.service.ready:
@@ -237,10 +288,14 @@ def main():
     parser = argparse.ArgumentParser(description="Windows Desktop Delta MCP")
     parser.add_argument("--mcp", action="store_true", help="Serve MCP on stdio")
     parser.add_argument("--port", type=int, help="Initial local HTTP port for the GUI")
+    access = parser.add_mutually_exclusive_group()
+    access.add_argument("--read-only", action="store_true", help="Expose only read tools")
+    access.add_argument("--allow-actions", action="store_true", help="Enable the desktop action tools")
+    parser.add_argument("--document", help="Select one exported HTML or DCWriter XML file")
     args = parser.parse_args()
     if args.mcp:
-        from .mcp_server import main as stdio_main
-        stdio_main()
+        from .mcp_server import run_stdio
+        run_stdio(read_only=args.read_only, document=args.document)
         return
 
     for stream in ("stdout", "stderr"):
@@ -249,7 +304,8 @@ def main():
     import ctypes
     ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
     root = tk.Tk()
-    ServiceWindow(root, args.port if args.port is not None else read_port())
+    allow_actions = True if args.allow_actions else False if args.read_only else None
+    ServiceWindow(root, args.port if args.port is not None else read_port(), allow_actions, args.document)
     root.mainloop()
 
 

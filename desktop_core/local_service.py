@@ -2,16 +2,46 @@
 import ctypes
 import socket
 import threading
+from contextlib import AsyncExitStack, asynccontextmanager
 
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 17867
 
 
+def http_app(port, allow_actions, documents):
+    from starlette.applications import Starlette
+    from starlette.routing import Mount
+    from .mcp_server import create_server
+
+    settings = dict(host=HOST, port=port, stateless_http=True, json_response=True, selected_export=documents)
+    reader = create_server(read_only=True, **settings)
+    reader_app = reader.streamable_http_app()
+    servers = [reader]
+    default_app = reader_app
+    if allow_actions:
+        operator = create_server(read_only=False, **settings)
+        default_app = operator.streamable_http_app()
+        servers.append(operator)
+
+    @asynccontextmanager
+    async def lifespan(_):
+        async with AsyncExitStack() as stack:
+            for server in servers:
+                await stack.enter_async_context(server.session_manager.run())
+            yield
+
+    return Starlette(routes=[Mount("/read-only", app=reader_app), Mount("/", app=default_app)],
+                     lifespan=lifespan)
+
+
 class LocalService:
-    def __init__(self, port):
+    def __init__(self, port, allow_actions=False, documents=None):
         self.port = port
-        self.url = f"http://{HOST}:{port}/mcp"
+        self.allow_actions = allow_actions
+        self.documents = documents
+        path = "/mcp" if allow_actions else "/read-only/mcp"
+        self.url = f"http://{HOST}:{port}{path}"
         self.error = None
         self.detail = ""
         self.server = None
@@ -43,12 +73,12 @@ class LocalService:
                     self.error = "com_error"
                     return
                 from uvicorn import Config, Server
-                from .mcp_server import create_server, reset_observations, warm_native_runtime
+                from .mcp_server import reset_observations, warm_native_runtime
 
                 warm_native_runtime()
                 reset_observations()
-                mcp = create_server(host=HOST, port=self.port, stateless_http=True, json_response=True)
-                config = Config(mcp.streamable_http_app(), host=HOST, port=self.port,
+                app = http_app(self.port, self.allow_actions, self.documents)
+                config = Config(app, host=HOST, port=self.port,
                                 http="h11", ws="none", loop="asyncio", lifespan="on",
                                 access_log=False, log_config=None, timeout_graceful_shutdown=3)
                 self.server = Server(config)
