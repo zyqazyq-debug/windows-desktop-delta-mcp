@@ -1,0 +1,258 @@
+{
+  "app_id": "@app_id@",
+  "source": "manual",
+  "name": "Look up an order by exact number",
+  "steps": [
+    {
+      "op": "set_text",
+      "page_id": "@home@",
+      "target": { "role": "Edit", "automation_id": "filter" },
+      "value_param": "query"
+    },
+    {
+      "op": "invoke",
+      "page_id": "@home@",
+      "target": { "role": "Button", "automation_id": "query" },
+      "expect": {
+        "kind": "branch",
+        "loading_pages": [
+          "@loading@"
+        ],
+        "cases": [
+          {
+            "name": "one",
+            "page_id": "@one@",
+            "marker": { "role": "Text", "automation_id": "ready" },
+            "next_step": 3
+          },
+          {
+            "name": "conflict",
+            "page_id": "@one@",
+            "marker": { "role": "Text", "automation_id": "conflict" },
+            "next_step": "end"
+          },
+          {
+            "name": "empty",
+            "page_id": "@empty@",
+            "marker": { "role": "Text", "automation_id": "empty" },
+            "next_step": "end"
+          },
+          {
+            "name": "multi",
+            "page_id": "@multi@",
+            "next_step": 4
+          },
+          {
+            "name": "upgraded",
+            "page_id": "@upgraded@",
+            "next_step": 6
+          },
+          {
+            "name": "prompt",
+            "page_id": "@prompt@",
+            "next_step": 8
+          }
+        ]
+      }
+    },
+    {
+      "op": "read_fields",
+      "page_id": "@one@",
+      "plan": {
+        "fields": [
+          {
+            "key": "record",
+            "target": { "role": "Edit", "automation_id": "record" },
+            "equals_param": "number"
+          },
+          {
+            "key": "amount",
+            "target": { "role": "Edit", "automation_id": "amount" },
+            "type": "decimal"
+          },
+          {
+            "key": "units",
+            "target": { "role": "Edit", "automation_id": "units" },
+            "type": "integer"
+          },
+          {
+            "key": "due",
+            "target": { "role": "Edit", "automation_id": "due" },
+            "type": "date"
+          },
+          {
+            "key": "approved",
+            "target": { "role": "CheckBox", "automation_id": "approved" },
+            "attribute": "checked",
+            "type": "boolean"
+          },
+          {
+            "key": "region",
+            "target": { "role": "ComboBox", "automation_id": "region" }
+          }
+        ]
+      }
+    },
+    {
+      "op": "invoke",
+      "page_id": "@multi@",
+      "target": { "role": "Button", "automation_id": "details" },
+      "expect": {
+        "kind": "control_value",
+        "target": { "role": "Edit", "automation_id": "record" },
+        "page_id": "@one@",
+        "value_param": "number"
+      },
+      "row_match": {
+        "row": { "role": "Group", "automation_id": "row" },
+        "key": { "role": "Edit", "automation_id": "number" },
+        "value_param": "number"
+      }
+    },
+    {
+      "op": "read_fields",
+      "page_id": "@one@",
+      "plan": {
+        "fields": [
+          {
+            "key": "record",
+            "target": { "role": "Edit", "automation_id": "record" },
+            "equals_param": "number"
+          },
+          {
+            "key": "amount",
+            "target": { "role": "Edit", "automation_id": "amount" },
+            "type": "decimal"
+          },
+          {
+            "key": "units",
+            "target": { "role": "Edit", "automation_id": "units" },
+            "type": "integer"
+          },
+          {
+            "key": "due",
+            "target": { "role": "Edit", "automation_id": "due" },
+            "type": "date"
+          },
+          {
+            "key": "approved",
+            "target": { "role": "CheckBox", "automation_id": "approved" },
+            "attribute": "checked",
+            "type": "boolean"
+          },
+          {
+            "key": "region",
+            "target": { "role": "ComboBox", "automation_id": "region" }
+          }
+        ]
+      }
+    },
+    {
+      "op": "invoke",
+      "page_id": "@upgraded@",
+      "target": {
+        "role": "Button",
+        "automation_id": "details",
+        "within": { "role": "Group", "automation_id": "orders" }
+      },
+      "expect": {
+        "kind": "control_value",
+        "target": { "role": "Edit", "automation_id": "record" },
+        "page_id": "@one@",
+        "value_param": "number"
+      },
+      "row_match": {
+        "row": { "role": "Group", "automation_id": "row" },
+        "key": { "role": "Edit", "automation_id": "number" },
+        "value_param": "number"
+      }
+    },
+    {
+      "op": "read_fields",
+      "page_id": "@one@",
+      "plan": {
+        "fields": [
+          {
+            "key": "record",
+            "target": { "role": "Edit", "automation_id": "record" },
+            "equals_param": "number"
+          },
+          {
+            "key": "amount",
+            "target": { "role": "Edit", "automation_id": "amount" },
+            "type": "decimal"
+          },
+          {
+            "key": "units",
+            "target": { "role": "Edit", "automation_id": "units" },
+            "type": "integer"
+          },
+          {
+            "key": "due",
+            "target": { "role": "Edit", "automation_id": "due" },
+            "type": "date"
+          },
+          {
+            "key": "approved",
+            "target": { "role": "CheckBox", "automation_id": "approved" },
+            "attribute": "checked",
+            "type": "boolean"
+          },
+          {
+            "key": "region",
+            "target": { "role": "ComboBox", "automation_id": "region" }
+          }
+        ]
+      }
+    },
+    {
+      "op": "invoke",
+      "page_id": "@prompt@",
+      "target": { "role": "Button", "automation_id": "ack" },
+      "expect": {
+        "kind": "control_value",
+        "target": { "role": "Edit", "automation_id": "record" },
+        "page_id": "@one@",
+        "value_param": "number"
+      }
+    },
+    {
+      "op": "read_fields",
+      "page_id": "@one@",
+      "plan": {
+        "fields": [
+          {
+            "key": "record",
+            "target": { "role": "Edit", "automation_id": "record" },
+            "equals_param": "number"
+          },
+          {
+            "key": "amount",
+            "target": { "role": "Edit", "automation_id": "amount" },
+            "type": "decimal"
+          },
+          {
+            "key": "units",
+            "target": { "role": "Edit", "automation_id": "units" },
+            "type": "integer"
+          },
+          {
+            "key": "due",
+            "target": { "role": "Edit", "automation_id": "due" },
+            "type": "date"
+          },
+          {
+            "key": "approved",
+            "target": { "role": "CheckBox", "automation_id": "approved" },
+            "attribute": "checked",
+            "type": "boolean"
+          },
+          {
+            "key": "region",
+            "target": { "role": "ComboBox", "automation_id": "region" }
+          }
+        ]
+      }
+    }
+  ]
+}

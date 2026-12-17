@@ -1,0 +1,49 @@
+{
+  "exe_sha256": "d3c52893661d91d92a74596d39846426b817b87b05da7fe6bc36bad10a17434a",
+  "inactive_desktop": true,
+  "tests": [
+    {
+      "app": "WinForms",
+      "provider": "uia",
+      "covered_checks": 6,
+      "edit_readback": true,
+      "button_invocations": 1,
+      "result_readback": true,
+      "edit_activations": 0,
+      "invoke_activations": 1,
+      "foreground_change_samples": 0,
+      "foreground": "none"
+    },
+    {
+      "app": "WinForms",
+      "provider": "win32",
+      "covered_checks": 1,
+      "status": "edit_not_exposed",
+      "button_invocations": 0
+    },
+    {
+      "app": "Native",
+      "provider": "win32",
+      "covered_checks": 6,
+      "edit_readback": true,
+      "button_invocations": 1,
+      "result_readback": true,
+      "edit_activations": 0,
+      "invoke_activations": 0,
+      "foreground_change_samples": 0,
+      "foreground": "none"
+    },
+    {
+      "app": "WPF",
+      "provider": "uia",
+      "covered_checks": 6,
+      "edit_readback": true,
+      "button_invocations": 1,
+      "result_readback": true,
+      "edit_activations": 1,
+      "invoke_activations": 0,
+      "foreground_change_samples": 0,
+      "foreground": "none"
+    }
+  ]
+}

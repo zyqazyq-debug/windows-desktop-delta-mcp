@@ -1,0 +1,581 @@
+{
+  "date": "2026-12-15",
+  "source_checkout": "0.4.0a4",
+  "synthetic_only": true,
+  "isolated_desktop": true,
+  "exes": {
+    "legacy_0_4_0a3": "892116e4d786e424f7d9caaf86c6b7990b7e1e58d263a87887d209ca0b5c6886",
+    "preview_0_4_0a4": "733a0fe3e3f83d8af7949c21a67abb014ec48cd444a0a26e578cc080da264e8c"
+  },
+  "fixture_source_sha256": "62e262b0c68a713b993e60f5f6e0dc03565697d8fb4792ec9d508c17b6fdff13",
+  "tests": {
+    "source_passed": 227,
+    "skipped": 0,
+    "transport": "stdio",
+    "repetitions_per_product": 3,
+    "providers": [
+      "win32",
+      "uia"
+    ],
+    "scenarios_per_provider": 8,
+    "stable_ms": 200,
+    "interval_ms": 250,
+    "ready_text": "Ready",
+    "timeout_ms": {
+      "fast": 3800,
+      "slow": 3800,
+      "other": 850
+    },
+    "range_format": "min,max",
+    "bytes": "UTF-8 of structuredContent serialized again by test client; excludes protocol framing",
+    "legacy_mode": "first change",
+    "confirmed_mode": "ready text plus settling",
+    "early_return_counterexample": {
+      "wait_without_ready_text_ms": 200,
+      "placeholder_ms": 220,
+      "observed_win32_transient_ms": 208,
+      "case": "Earlier probe without the ready guard. Not one of the final guarded runs."
+    }
+  },
+  "combinations": [
+    {
+      "mode": "first_change",
+      "provider": "win32",
+      "scenarios": [
+        {
+          "scenario": "slow",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [3, 4],
+          "bytes": [431, 432]
+        },
+        {
+          "scenario": "fast",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [2, 3],
+          "bytes": [431, 432]
+        },
+        {
+          "scenario": "reverted",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [3, 4],
+          "bytes": [431, 432]
+        },
+        {
+          "scenario": "blink",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [2, 4],
+          "bytes": [429, 430]
+        },
+        {
+          "scenario": "ambiguous",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [2, 4],
+          "bytes": [618, 619]
+        },
+        {
+          "scenario": "pending",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [2, 2],
+          "bytes": [431, 432]
+        },
+        {
+          "scenario": "stale",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [2, 4],
+          "bytes": [440, 443]
+        },
+        {
+          "scenario": "unchanged",
+          "rounds": 3,
+          "status": "timeout",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [853, 854],
+          "bytes": [244, 244]
+        }
+      ]
+    },
+    {
+      "mode": "first_change",
+      "provider": "uia",
+      "scenarios": [
+        {
+          "scenario": "slow",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [22, 25],
+          "bytes": [403, 405]
+        },
+        {
+          "scenario": "fast",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [22, 28],
+          "bytes": [403, 405]
+        },
+        {
+          "scenario": "reverted",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [22, 23],
+          "bytes": [403, 405]
+        },
+        {
+          "scenario": "blink",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [20, 25],
+          "bytes": [401, 403]
+        },
+        {
+          "scenario": "ambiguous",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [21, 22],
+          "bytes": [562, 563]
+        },
+        {
+          "scenario": "pending",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 3,
+          "ms": [22, 22],
+          "bytes": [403, 405]
+        },
+        {
+          "scenario": "stale",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [22, 24],
+          "bytes": [412, 415]
+        },
+        {
+          "scenario": "unchanged",
+          "rounds": 3,
+          "status": "timeout",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [873, 876],
+          "bytes": [244, 244]
+        }
+      ]
+    },
+    {
+      "mode": "settled",
+      "provider": "win32",
+      "scenarios": [
+        {
+          "scenario": "slow",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 3,
+          "transient_rows": 0,
+          "ms": [1468, 1484],
+          "bytes": [694, 695],
+          "samples": [7, 7]
+        },
+        {
+          "scenario": "fast",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 3,
+          "transient_rows": 0,
+          "ms": [690, 703],
+          "bytes": [693, 694],
+          "samples": [4, 4]
+        },
+        {
+          "scenario": "reverted",
+          "rounds": 3,
+          "status": "reverted",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [855, 860],
+          "bytes": [95, 95],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "blink",
+          "rounds": 3,
+          "status": "reverted",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [858, 861],
+          "bytes": [95, 95],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "ambiguous",
+          "rounds": 3,
+          "status": "ambiguous_ready_target",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [857, 860],
+          "bytes": [109, 109],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "pending",
+          "rounds": 3,
+          "status": "ready_target_missing",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [855, 862],
+          "bytes": [107, 107],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "stale",
+          "rounds": 3,
+          "status": "ready_target_not_rearmed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [855, 860],
+          "bytes": [111, 111],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "unchanged",
+          "rounds": 3,
+          "status": "unchanged",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [858, 868],
+          "bytes": [96, 96],
+          "samples": [5, 5]
+        }
+      ]
+    },
+    {
+      "mode": "settled",
+      "provider": "uia",
+      "scenarios": [
+        {
+          "scenario": "slow",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 3,
+          "transient_rows": 0,
+          "ms": [1356, 1364],
+          "bytes": [639, 643],
+          "samples": [6, 6]
+        },
+        {
+          "scenario": "fast",
+          "rounds": 3,
+          "status": "changed",
+          "final_rows": 3,
+          "transient_rows": 0,
+          "ms": [535, 543],
+          "bytes": [638, 642],
+          "samples": [3, 3]
+        },
+        {
+          "scenario": "reverted",
+          "rounds": 3,
+          "status": "reverted",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [860, 881],
+          "bytes": [95, 95],
+          "samples": [4, 5]
+        },
+        {
+          "scenario": "blink",
+          "rounds": 3,
+          "status": "reverted",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [877, 884],
+          "bytes": [95, 95],
+          "samples": [5, 5]
+        },
+        {
+          "scenario": "ambiguous",
+          "rounds": 3,
+          "status": "ambiguous_ready_target",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [852, 861],
+          "bytes": [109, 109],
+          "samples": [4, 4]
+        },
+        {
+          "scenario": "pending",
+          "rounds": 3,
+          "status": "ready_target_missing",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [853, 860],
+          "bytes": [107, 107],
+          "samples": [4, 4]
+        },
+        {
+          "scenario": "stale",
+          "rounds": 3,
+          "status": "ready_target_not_rearmed",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [878, 880],
+          "bytes": [111, 111],
+          "samples": [4, 5]
+        },
+        {
+          "scenario": "unchanged",
+          "rounds": 3,
+          "status": "unchanged",
+          "final_rows": 0,
+          "transient_rows": 0,
+          "ms": [862, 870],
+          "bytes": [96, 96],
+          "samples": [4, 4]
+        }
+      ]
+    }
+  ],
+  "http_private_desktop": [
+    {
+      "synthetic": true,
+      "private_desktop": true,
+      "read_only": true,
+      "transport": "streamable_http",
+      "status_while_waiting_ms": 18,
+      "total_wait_ms": 842,
+      "server_wait_ms": 838,
+      "samples": 8,
+      "stable_for_ms": 233,
+      "delta_rows": 1,
+      "parent_loss": "parent_unavailable",
+      "ok": true,
+      "gui_closed": true
+    },
+    {
+      "synthetic": true,
+      "private_desktop": true,
+      "read_only": true,
+      "transport": "streamable_http",
+      "status_while_waiting_ms": 3,
+      "total_wait_ms": 815,
+      "server_wait_ms": 811,
+      "samples": 8,
+      "stable_for_ms": 230,
+      "delta_rows": 1,
+      "parent_loss": "parent_unavailable",
+      "ok": true,
+      "gui_closed": true
+    },
+    {
+      "synthetic": true,
+      "private_desktop": true,
+      "read_only": true,
+      "transport": "streamable_http",
+      "status_while_waiting_ms": 3,
+      "total_wait_ms": 840,
+      "server_wait_ms": 837,
+      "samples": 8,
+      "stable_for_ms": 230,
+      "delta_rows": 1,
+      "parent_loss": "parent_unavailable",
+      "ok": true,
+      "gui_closed": true
+    }
+  ],
+  "separate_windows_host": {
+    "window_station": "noninteractive",
+    "interactive_test": false,
+    "protocol": "stdio",
+    "checks": [
+      "context_only",
+      "pid_overview",
+      "inspect_owned_hidden_fixture",
+      "wait_for_target_zero_samples",
+      "wait_for_owned_window",
+      "wait_for_foreground_change",
+      "expired_version_resync"
+    ],
+    "providers": [
+      {
+        "provider": "win32",
+        "reason": "noninteractive_window_station",
+        "checks_passed": 7
+      },
+      {
+        "provider": "uia",
+        "reason": "noninteractive_window_station",
+        "checks_passed": 7
+      }
+    ],
+    "static_previews": [
+      {
+        "case": "one",
+        "steps": [
+          1,
+          2,
+          3
+        ],
+        "last": "read_fields",
+        "executed": false
+      },
+      {
+        "case": "empty",
+        "steps": [1, 2],
+        "last": "invoke",
+        "executed": false
+      },
+      {
+        "case": "conflict",
+        "steps": [1, 2],
+        "last": "invoke",
+        "executed": false
+      },
+      {
+        "case": "multi",
+        "steps": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "last": "read_fields",
+        "executed": false
+      },
+      {
+        "case": "upgraded",
+        "steps": [
+          1,
+          2,
+          6,
+          7
+        ],
+        "last": "read_fields",
+        "executed": false
+      },
+      {
+        "case": "prompt",
+        "steps": [
+          1,
+          2,
+          8,
+          9
+        ],
+        "last": "read_fields",
+        "executed": false
+      }
+    ],
+    "binary": "same desktop code, private packaging and unpack directory"
+  },
+  "control_checks": {
+    "read_only_stdio": {
+      "read_tools": 22,
+      "rejected_actions": [
+        "act",
+        "bind_recipe_variant",
+        "change_recipe_variant",
+        "click_at",
+        "run_recipe",
+        "run_task",
+        "type_at_focus",
+        "verify_recipe"
+      ],
+      "rich_edit": {
+        "characters": 1475,
+        "source": "native_rich_edit",
+        "exact": true
+      },
+      "sha256": "733a0fe3e3f83d8af7949c21a67abb014ec48cd444a0a26e578cc080da264e8c"
+    },
+    "wpf": {
+      "sha256": "733a0fe3e3f83d8af7949c21a67abb014ec48cd444a0a26e578cc080da264e8c",
+      "source": "uia_text_pattern",
+      "characters": 1475,
+      "paragraphs": 36,
+      "pages": 9,
+      "baseline_nodes": 10,
+      "branch_nodes": 1,
+      "unchanged_delta": true,
+      "action_count": 0
+    }
+  },
+  "offline_ocr": {
+    "scope": "local source OCR, synthetic cards, packaged model byte comparison",
+    "network_blocked_during_test": true,
+    "live_screen": false,
+    "model_digests": {
+      "ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "eslav_PP-OCRv5_rec_mobile.onnx": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    "cache_checked": [
+      "zh-CN",
+      "zh-TW",
+      "en",
+      "ru",
+      "fr"
+    ],
+    "compact_labels": {
+      "exact": 96,
+      "total": 96
+    },
+    "ru": {
+      "size_variations": 136,
+      "primary": 129,
+      "final": 136,
+      "initial_retries": 7
+    },
+    "additional_ru": {
+      "samples": 216,
+      "before_matched": 198,
+      "after_matched": 198,
+      "changed": 0,
+      "regressions": 0,
+      "wrong_extensions": 0,
+      "negative_cards": 54,
+      "new_merges": 0,
+      "negative_checks": 54,
+      "alternatives": 17,
+      "correct_alternatives": 17,
+      "wrong_alternatives": 0,
+      "missed_without_candidate_warnings": 1,
+      "warnings_on_exact": 0,
+      "ok": true,
+      "scope": "offline source OCR using packaged weights, synthetic UI only",
+      "sha256": "733a0fe3e3f83d8af7949c21a67abb014ec48cd444a0a26e578cc080da264e8c"
+    }
+  }
+}

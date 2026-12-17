@@ -1,0 +1,1104 @@
+{
+  "product": "Windows Desktop Delta MCP",
+  "version": "0.3.0rc1",
+  "report_date_asia_shanghai": "2026-12-13",
+  "platform": "Windows x64",
+  "exe": {
+    "file": "WindowsDesktopDelta.exe",
+    "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+    "bytes": 157055944,
+    "authenticode": "NotSigned"
+  },
+  "scope": "Local release candidate. Synthetic fixtures only. No production or clinical acceptance.",
+  "source_tests": {
+    "local_guarded": {
+      "passed": 123,
+      "tk_skipped": 2
+    },
+    "lg_guarded_with_tk": {
+      "passed": 125,
+      "skipped": 0,
+      "seconds": 21.626
+    },
+    "tk_layout": {
+      "languages": [
+        "zh-CN",
+        "zh-TW",
+        "en",
+        "fr",
+        "ru"
+      ],
+      "window_dimensions": {
+        "launcher": [
+          734,
+          632
+        ],
+        "map": [
+          770,
+          488
+        ],
+        "tasks": [
+          850,
+          505
+        ]
+      },
+      "bounds_errors": 0,
+      "pixel_review": false
+    }
+  },
+  "packaged_windows_isolated_session": {
+    "layout_task": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "transport": "stdio --tasks-only",
+      "repaired_with": "known parent selector",
+      "parents": [
+        "billing",
+        "orders"
+      ],
+      "wrong_actions": 0,
+      "ai_calls": 0,
+      "registered_layouts": 2,
+      "sequence": [
+        {
+          "layout": "current",
+          "status": "verified",
+          "events": {
+            "correct": 1
+          }
+        },
+        {
+          "layout": "classic",
+          "status": "verified",
+          "events": {
+            "correct": 1
+          }
+        },
+        {
+          "layout": "future",
+          "status": "no_match",
+          "events": {}
+        },
+        {
+          "layout": "classic",
+          "status": "verified",
+          "events": {
+            "correct": 1
+          }
+        },
+        {
+          "layout": "current",
+          "status": "verified",
+          "events": {
+            "correct": 1
+          }
+        }
+      ]
+    },
+    "learning": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "samples": "WPF UIA",
+      "signals": "explicit fixture invoke hints",
+      "foreground_hook_tested": false,
+      "after_demo_1": 0,
+      "after_demo_2": 3,
+      "candidate": {
+        "steps": 3,
+        "observations": 2,
+        "parameters": [
+          "input1"
+        ],
+        "automatic_actions": 0
+      },
+      "remote_replay_signal": "detected_then_resumed",
+      "replay": {
+        "status": "verified",
+        "steps": 3,
+        "events": {
+          "query": 1,
+          "dismiss": 1
+        }
+      },
+      "runtime_data_absent": true
+    },
+    "maintenance": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "fixture": "WPF",
+      "active_sequence": [
+        "A",
+        "B",
+        "A"
+      ],
+      "revisions": [
+        0,
+        1,
+        2
+      ],
+      "stale_writes_rejected": 2,
+      "stale_run_actions": 0,
+      "other_record": "field_identity_mismatch",
+      "read_only_allowlist": true,
+      "history": {
+        "runs": 5,
+        "verified": 4,
+        "already_satisfied": 0,
+        "needs_review": 1,
+        "running": 0,
+        "other": 0,
+        "average_ms": 854
+      },
+      "replayed_queries": 2
+    },
+    "migration": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "previous_sha256": "abfc77c19779ddab90e3757dbc2e386331fd08d20c89a5e66b91bbdf7d77dcfb",
+      "schema_on_open_after_read_after_change_after_rollback": [
+        3,
+        3,
+        4,
+        4
+      ],
+      "prior_receipt_recoveries": 3,
+      "changed_arguments_rejected": 3,
+      "repeat_actions": 0,
+      "original_rule_after_restart": "verified",
+      "new_rule_replay": "verified"
+    },
+    "query": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "fixture": "WPF",
+      "table_paging": true,
+      "password_excluded": true,
+      "runtime_data_absent": true,
+      "verified_paths": 5,
+      "restart": true,
+      "trials": [
+        {
+          "mode": "one",
+          "op": "verify_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2,
+            3
+          ],
+          "elapsed_ms": 1444,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "multi",
+          "op": "run_recipe",
+          "result": "branch_not_verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 843,
+          "retry": "review_recipe"
+        },
+        {
+          "mode": "multi",
+          "op": "verify_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "correct": 1
+          },
+          "steps": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "elapsed_ms": 1570,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "upgraded",
+          "op": "verify_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "correct": 1
+          },
+          "steps": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "elapsed_ms": 1687,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "empty",
+          "op": "verify_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 738,
+          "retry": "done"
+        },
+        {
+          "mode": "prompt",
+          "op": "verify_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "dismiss": 1
+          },
+          "steps": [
+            1,
+            2,
+            8,
+            9
+          ],
+          "elapsed_ms": 1521,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "upgraded",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "correct": 1
+          },
+          "steps": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "elapsed_ms": 1569,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "multi",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "correct": 1
+          },
+          "steps": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "elapsed_ms": 1526,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "empty",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 681,
+          "retry": "done"
+        },
+        {
+          "mode": "prompt",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1,
+            "dismiss": 1
+          },
+          "steps": [
+            1,
+            2,
+            8,
+            9
+          ],
+          "elapsed_ms": 1468,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "one",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2,
+            3
+          ],
+          "elapsed_ms": 1206,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "late",
+          "op": "run_recipe",
+          "result": "verified",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2,
+            3
+          ],
+          "elapsed_ms": 2804,
+          "retry": "read_recipe_output"
+        },
+        {
+          "mode": "duplicate",
+          "op": "run_recipe",
+          "result": "ambiguous_row",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 912,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "multi",
+          "op": "run_recipe",
+          "result": "row_missing",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 935,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "upgraded",
+          "op": "verify_recipe",
+          "result": "verification_path_mismatch",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 1006,
+          "retry": "review_recipe"
+        },
+        {
+          "mode": "ambiguous",
+          "op": "run_recipe",
+          "result": "ambiguous_branch",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1
+          ],
+          "elapsed_ms": 874,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "unknown",
+          "op": "run_recipe",
+          "result": "unknown_branch",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1
+          ],
+          "elapsed_ms": 2802,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "loading",
+          "op": "run_recipe",
+          "result": "branch_loading_timeout",
+          "events": {
+            "query": 1
+          },
+          "steps": [
+            1
+          ],
+          "elapsed_ms": 2904,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "mismatch",
+          "op": "run_recipe",
+          "result": "value_unconfirmed",
+          "events": {
+            "query": 1,
+            "correct": 1
+          },
+          "steps": [
+            1,
+            2
+          ],
+          "elapsed_ms": 3481,
+          "retry": "review_evidence"
+        },
+        {
+          "mode": "interrupt",
+          "op": "run_recipe",
+          "result": "interrupted_run",
+          "phase": "awaiting_result",
+          "events": {
+            "query": 1
+          },
+          "retry": "review_evidence"
+        }
+      ]
+    },
+    "contention": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "transport": "2 x stdio --tasks-only",
+      "fixture": "WPF",
+      "shared_profile": true,
+      "pairs": [
+        {
+          "in_flight": "running",
+          "same_id": "busy",
+          "other_id": "busy",
+          "early_actions_in_other_window": 0,
+          "retry": "read_task_output",
+          "recovered": "read",
+          "changed_input": "request_conflict",
+          "other_id_after_release": "verified",
+          "events": {
+            "active": {
+              "query": 1,
+              "correct": 1
+            },
+            "other": {
+              "query": 1,
+              "correct": 1
+            }
+          }
+        },
+        {
+          "in_flight": "running",
+          "same_id": "busy",
+          "other_id": "busy",
+          "early_actions_in_other_window": 0,
+          "retry": "read_task_output",
+          "recovered": "read",
+          "changed_input": "request_conflict",
+          "other_id_after_release": "verified",
+          "events": {
+            "active": {
+              "query": 1,
+              "correct": 1
+            },
+            "other": {
+              "query": 1,
+              "correct": 1
+            }
+          }
+        }
+      ]
+    },
+    "task_server": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "transport": "GUI Streamable HTTP",
+      "default_read_tools": 21,
+      "full_tools": 28,
+      "powershell_setup": [
+        "verify_one",
+        "list_empty",
+        "bind",
+        "verify_multi",
+        "list",
+        "find_unknown"
+      ],
+      "task_tools": [
+        "list_tasks",
+        "task_windows",
+        "read_task_status",
+        "read_task_output",
+        "run_task"
+      ],
+      "unregistered_task": "no_match",
+      "powershell": {
+        "first": "verified",
+        "repeat": "read_task_output",
+        "read": "read",
+        "events": {
+          "query": 1,
+          "correct": 1
+        }
+      },
+      "stopped": {
+        "reason": "service_stopped",
+        "events": {
+          "query": 1
+        }
+      }
+    },
+    "psdemo": {
+      "verified_paths": [
+        "one",
+        "multi",
+        "upgraded",
+        "empty",
+        "prompt"
+      ],
+      "replay": [
+        {
+          "sample": "late",
+          "outcome": "verified",
+          "retry": "read_task_output"
+        },
+        {
+          "sample": "multi",
+          "outcome": "verified",
+          "retry": "read_task_output"
+        },
+        {
+          "sample": "upgraded",
+          "outcome": "verified",
+          "retry": "read_task_output"
+        },
+        {
+          "sample": "empty",
+          "outcome": "verified",
+          "retry": "done"
+        },
+        {
+          "sample": "prompt",
+          "outcome": "verified",
+          "retry": "read_task_output"
+        },
+        {
+          "sample": "duplicate",
+          "outcome": "ambiguous_row",
+          "retry": "review_evidence"
+        },
+        {
+          "sample": "unknown",
+          "outcome": "unknown_branch",
+          "retry": "review_evidence"
+        }
+      ],
+      "extra_actions": 0,
+      "ai_calls": 0,
+      "transport": "stdio",
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "script_sha256": "d3cebb77d29913cb96b9df0f5555224e6eca1e17250a20e89d80b1715eecbc9a",
+      "cleaned": true
+    },
+    "wpf_read": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "source": "uia_text_pattern",
+      "characters": 1475,
+      "paragraphs": 36,
+      "pages": 9,
+      "baseline_nodes": 10,
+      "branch_nodes": 1,
+      "unchanged_delta": true,
+      "action_count": 0
+    },
+    "export": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "transport": "stdio --read-only",
+      "exports": {
+        "html_export": {
+          "input": "utf-8",
+          "pages": 5,
+          "body_exact": true,
+          "field_and_cell_exact": true,
+          "hidden_marker_returned": false
+        },
+        "dcwriter_xml": {
+          "input": "utf-16",
+          "pages": 5,
+          "body_exact": true,
+          "field_and_cell_exact": true,
+          "hidden_marker_returned": false
+        }
+      },
+      "old_document_id_rejected": true
+    },
+    "chrome": {
+      "read_tools": 21,
+      "rejected_actions": [
+        "act",
+        "bind_recipe_variant",
+        "change_recipe_variant",
+        "click_at",
+        "run_recipe",
+        "run_task",
+        "type_at_focus",
+        "verify_recipe"
+      ],
+      "rich_edit": {
+        "skipped": true
+      },
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "web_result": {
+        "button_found": true,
+        "text_found": true,
+        "source": "uia_text_pattern"
+      },
+      "web": true
+    },
+    "web_async": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "browser": "chrome.exe",
+      "transport": "stdio --read-only",
+      "held_ms": 1200,
+      "elapsed_ms": 1325,
+      "polls": 6,
+      "prior_snapshot_unchanged": true,
+      "reconstructed": true,
+      "baseline_nodes": 26,
+      "upserted": 1,
+      "removed": 0,
+      "steady_delta_empty": true,
+      "bytes": {
+        "web_baseline": 5318,
+        "web_changed": 437,
+        "web_steady": 238
+      }
+    }
+  },
+  "source_ocr": {
+    "test": {
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a",
+      "models": {
+        "ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "eslav_PP-OCRv5_rec_mobile.onnx": "08705d6721849b1347d26187f15a5e362c431963a2a62bfff4feac578c489aab",
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      },
+      "scope": "local source OCR, synthetic cards, packaged model byte comparison",
+      "live_screen": false,
+      "samples": {
+        "zh-CN": {
+          "text": "保存文件",
+          "elapsed_ms": 650.6,
+          "repeat_reused": true
+        },
+        "zh-TW": {
+          "text": "儲存檔案",
+          "elapsed_ms": 51.2,
+          "repeat_reused": true
+        },
+        "en": {
+          "text": "Save file",
+          "elapsed_ms": 59.4,
+          "repeat_reused": true
+        },
+        "ru": {
+          "text": "Сохранить файл",
+          "elapsed_ms": 367.1,
+          "repeat_reused": true
+        },
+        "fr": {
+          "text": "Préférences",
+          "elapsed_ms": 67.2,
+          "repeat_reused": true
+        }
+      },
+      "russian": {
+        "fonts": [
+          "segoeui.ttf",
+          "arial.ttf"
+        ],
+        "sizes": [
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          28,
+          30,
+          32,
+          36,
+          40,
+          44,
+          46,
+          48,
+          52,
+          54,
+          64
+        ],
+        "phrases": [
+          "Сохранить файл",
+          "Открыть",
+          "Данные заказа",
+          "Заказ 2405"
+        ],
+        "total": 136,
+        "first_match": 129,
+        "second_passes": 7,
+        "final_match": 135,
+        "incomplete": [
+          {
+            "font": "segoeui.ttf",
+            "size": 64,
+            "expected": "Сохранить файл",
+            "detected": "Сохранить",
+            "warnings": [
+              {
+                "review": "possible_partial_label"
+              }
+            ]
+          }
+        ],
+        "median_ms": 20.45,
+        "blank_controls": 2
+      },
+      "labels": {
+        "phrases": {
+          "zh-CN": [
+            "保存文件",
+            "订单查询",
+            "查看详情"
+          ],
+          "zh-TW": [
+            "儲存檔案",
+            "訂單查詢",
+            "檢視詳細資料"
+          ],
+          "en": [
+            "Save file",
+            "Order 2405",
+            "Details"
+          ],
+          "fr": [
+            "Préférences",
+            "Enregistrer",
+            "Détails 2405"
+          ]
+        },
+        "sizes": [
+          14,
+          18,
+          24,
+          30,
+          36,
+          46,
+          52,
+          64
+        ],
+        "match": 96,
+        "total": 96,
+        "median_ms": 225.3,
+        "incomplete": []
+      }
+    },
+    "benchmark": {
+      "scope": "warm source detector only, alternate order, no frame cache",
+      "samples": [
+        {
+          "language": "zh-CN",
+          "size": 18,
+          "dimensions": [
+            162,
+            76
+          ],
+          "general": {
+            "matched": true,
+            "ms": 745.1
+          },
+          "label": {
+            "matched": true,
+            "ms": 48.6
+          }
+        },
+        {
+          "language": "zh-TW",
+          "size": 18,
+          "dimensions": [
+            162,
+            76
+          ],
+          "label": {
+            "matched": true,
+            "ms": 43.9
+          },
+          "general": {
+            "matched": true,
+            "ms": 635.9
+          }
+        },
+        {
+          "language": "en",
+          "size": 18,
+          "dimensions": [
+            155,
+            72
+          ],
+          "general": {
+            "matched": true,
+            "ms": 760.4
+          },
+          "label": {
+            "matched": true,
+            "ms": 50
+          }
+        },
+        {
+          "language": "fr",
+          "size": 18,
+          "dimensions": [
+            180,
+            72
+          ],
+          "label": {
+            "matched": true,
+            "ms": 49.8
+          },
+          "general": {
+            "matched": true,
+            "ms": 849.9
+          }
+        },
+        {
+          "language": "zh-CN",
+          "size": 30,
+          "dimensions": [
+            210,
+            89
+          ],
+          "general": {
+            "matched": true,
+            "ms": 833.9
+          },
+          "label": {
+            "matched": true,
+            "ms": 48.3
+          }
+        },
+        {
+          "language": "zh-TW",
+          "size": 30,
+          "dimensions": [
+            210,
+            87
+          ],
+          "label": {
+            "matched": true,
+            "ms": 51
+          },
+          "general": {
+            "matched": true,
+            "ms": 854.7
+          }
+        },
+        {
+          "language": "en",
+          "size": 30,
+          "dimensions": [
+            198,
+            81
+          ],
+          "general": {
+            "matched": true,
+            "ms": 734.8
+          },
+          "label": {
+            "matched": true,
+            "ms": 50.9
+          }
+        },
+        {
+          "language": "fr",
+          "size": 30,
+          "dimensions": [
+            244,
+            81
+          ],
+          "label": {
+            "matched": true,
+            "ms": 59.4
+          },
+          "general": {
+            "matched": true,
+            "ms": 5423.5
+          }
+        },
+        {
+          "language": "zh-CN",
+          "size": 46,
+          "dimensions": [
+            274,
+            103
+          ],
+          "general": {
+            "matched": true,
+            "ms": 4966.4
+          },
+          "label": {
+            "matched": true,
+            "ms": 245.7
+          }
+        },
+        {
+          "language": "zh-TW",
+          "size": 46,
+          "dimensions": [
+            274,
+            103
+          ],
+          "label": {
+            "matched": true,
+            "ms": 239.2
+          },
+          "general": {
+            "matched": true,
+            "ms": 4754
+          }
+        },
+        {
+          "language": "en",
+          "size": 46,
+          "dimensions": [
+            256,
+            93
+          ],
+          "general": {
+            "matched": true,
+            "ms": 5111.5
+          },
+          "label": {
+            "matched": true,
+            "ms": 261.5
+          }
+        },
+        {
+          "language": "fr",
+          "size": 46,
+          "dimensions": [
+            325,
+            93
+          ],
+          "label": {
+            "matched": true,
+            "ms": 318.1
+          },
+          "general": {
+            "matched": true,
+            "ms": 6484.1
+          }
+        }
+      ],
+      "summary": {
+        "general": {
+          "median_ms": 852.3,
+          "matches": 12
+        },
+        "label": {
+          "median_ms": 51,
+          "matches": 12
+        }
+      },
+      "n": 12,
+      "sha256": "6ba694d4e564d37684ce99a223cfaa2c4d0b5b88f4c67ac3e98c55977b63580a"
+    },
+    "comparison": "ignore ASCII spaces"
+  },
+  "token_measurement": {
+    "source": "synthetic responses only",
+    "task_server": {
+      "encoding": "o200k_base",
+      "format": "compact UTF-8 JSON",
+      "tools_include": [
+        "name",
+        "description",
+        "inputSchema"
+      ],
+      "captures": {
+        "read_only": {
+          "bytes": 17683,
+          "tokens": 4374
+        },
+        "full": {
+          "bytes": 32556,
+          "tokens": 8292
+        },
+        "detail": {
+          "bytes": 3223,
+          "tokens": 1140
+        },
+        "fields": {
+          "bytes": 307,
+          "tokens": 118
+        },
+        "tasks": {
+          "bytes": 2223,
+          "tokens": 511
+        }
+      }
+    },
+    "chrome_async": {
+      "encoding": "o200k_base",
+      "format": "compact UTF-8 JSON",
+      "tools_include": [
+        "name",
+        "description",
+        "inputSchema"
+      ],
+      "captures": {
+        "web_baseline": {
+          "bytes": 5318,
+          "tokens": 1967
+        },
+        "web_changed": {
+          "bytes": 437,
+          "tokens": 173
+        },
+        "web_steady": {
+          "bytes": 238,
+          "tokens": 98
+        }
+      }
+    }
+  },
+  "outstanding": {
+    "native_win32_rich_edit": {
+      "passed": false,
+      "root_visible": false,
+      "child_visible": false,
+      "uia_nodes": 7,
+      "win32_error": "window_unavailable_or_modal",
+      "rich_text_confirmed": false
+    },
+    "edge": {
+      "passed": false,
+      "reason": "Target disappeared, also reproduced without MCP.",
+      "standalone_application_exit": "0x80000003",
+      "standalone_window_exit": "0x80000003"
+    },
+    "not_tested_here": [
+      "real foreground input",
+      "physical WinEvent recording",
+      "live desktop OCR",
+      "native Save As or overwrite dialogs",
+      "clinical applications",
+      "external AI clients"
+    ]
+  }
+}

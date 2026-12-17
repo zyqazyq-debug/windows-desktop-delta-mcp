@@ -1,0 +1,1720 @@
+{
+  "version": "0.4.0a2",
+  "evidence": "Synthetic applications only. Foreground and input are simulated unless a packaged on-device run is listed.",
+  "bootstrap": {
+    "http": {
+      "sha256": "d504b18bf655d9264ae7f4a6094512ba6d7f7155f40394362b1a068f5e5a67d3",
+      "modes": [
+        {
+          "mode": "/read-only/mcp",
+          "tools": 22
+        },
+        {
+          "mode": "/mcp",
+          "tools": 29
+        },
+        {
+          "mode": "/tasks/mcp",
+          "tools": 5
+        }
+      ],
+      "possible_skip": {
+        "intermediate": true,
+        "drafts_suspended": 2
+      },
+      "powershell_maps": [
+        "index",
+        "summary",
+        "page",
+        "drafts"
+      ],
+      "isolated_desktop": true,
+      "paused_apps": 2,
+      "restored_pages_per_app": 3,
+      "explicit_filter": true,
+      "stale_selection_rejected": true,
+      "not_approved_rejected": true
+    },
+    "stdio": {
+      "sha256": "d504b18bf655d9264ae7f4a6094512ba6d7f7155f40394362b1a068f5e5a67d3",
+      "transport": "read-only stdio",
+      "test": "restored synthetic maps and repeated --map-pid",
+      "runs": [
+        {
+          "applications": 3,
+          "restored": 3,
+          "excluded": 1
+        },
+        {
+          "applications": 3,
+          "restored": 3,
+          "excluded": 1
+        }
+      ],
+      "new_process_ids": true,
+      "stable_application_ids": true,
+      "changed_gui_list": false
+    },
+    "tasks": {
+      "sha256": "d504b18bf655d9264ae7f4a6094512ba6d7f7155f40394362b1a068f5e5a67d3",
+      "transport": "GUI Streamable HTTP",
+      "default_read_tools": 22,
+      "full_tools": 29,
+      "powershell_setup": [
+        "verify_one",
+        "list_empty",
+        "bind",
+        "verify_multi",
+        "list",
+        "find_unknown"
+      ],
+      "task_tools": [
+        "list_tasks",
+        "task_windows",
+        "read_task_status",
+        "read_task_output",
+        "run_task"
+      ],
+      "unregistered_task": "no_match",
+      "powershell": {
+        "first": "verified",
+        "repeat": "read_task_output",
+        "read": "read",
+        "events": {
+          "query": 1,
+          "correct": 1
+        }
+      },
+      "stopped": {
+        "reason": "service_stopped",
+        "events": {
+          "query": 1
+        }
+      }
+    }
+  },
+  "footprint": {
+    "format": "Compact UTF-8 JSON, tool results only, o200k_base",
+    "synthetic": true,
+    "apps": 3,
+    "pages_per_app": 224,
+    "fields_per_page": 12,
+    "app_list": {
+      "calls": 1,
+      "bytes": 1360,
+      "tokens": 491
+    },
+    "first_page_batch": {
+      "calls": 1,
+      "bytes": 3291,
+      "tokens": 1130
+    },
+    "first_page_batch_with_review_labels": {
+      "calls": 1,
+      "bytes": 4502,
+      "tokens": 1450
+    },
+    "one_page_detail": {
+      "calls": 1,
+      "bytes": 1523,
+      "tokens": 467
+    },
+    "list_batch_detail": {
+      "calls": 3,
+      "bytes": 6174,
+      "tokens": 2088
+    },
+    "complete_index_one_app": {
+      "calls": 12,
+      "bytes": 37229,
+      "tokens": 12723
+    },
+    "list_all_indices_and_details": {
+      "calls": 709,
+      "bytes": 1137859,
+      "tokens": 350495
+    }
+  },
+  "isolated_replays": {
+    "normal": {
+      "sha256": null,
+      "fixtures": {
+        "Orders": "WinForms",
+        "Stock": "WPF",
+        "Notes": "WinForms",
+        "Outside": "WinForms (excluded)"
+      },
+      "methodology": "isolated replay, simulated foreground and pointer, real native controls + UIA, in-process library",
+      "simulated_input": true,
+      "active_seconds": 472.3,
+      "cycles": 5,
+      "total_clicks": 255,
+      "dwell_seconds": 1.2,
+      "independent_databases": 3,
+      "unlisted_maps": 0,
+      "foreign_command_labels": 0,
+      "background_refreshes_excluded": 5,
+      "false_background_links": 0,
+      "input_canaries_found": false,
+      "checkpoints": [
+        {
+          "cycle": 1,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 61,
+              "matched_visits": 58,
+              "recorded_visits": 58,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 52,
+              "matched_visits": 46,
+              "recorded_visits": 46,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 49,
+              "matched_visits": 44,
+              "recorded_visits": 44,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 60,
+            "unresolved_endpoint_visits": 4,
+            "unnamed_trigger_visits": 2,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 11,
+            "Stock": 3,
+            "Notes": 2
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 2,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 122,
+              "matched_visits": 116,
+              "recorded_visits": 116,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 104,
+              "matched_visits": 92,
+              "recorded_visits": 92,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 98,
+              "matched_visits": 88,
+              "recorded_visits": 88,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 120,
+            "unresolved_endpoint_visits": 8,
+            "unnamed_trigger_visits": 4,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 3,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 183,
+              "matched_visits": 174,
+              "recorded_visits": 174,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 156,
+              "matched_visits": 138,
+              "recorded_visits": 138,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 147,
+              "matched_visits": 132,
+              "recorded_visits": 132,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 180,
+            "unresolved_endpoint_visits": 12,
+            "unnamed_trigger_visits": 6,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 4,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 244,
+              "matched_visits": 232,
+              "recorded_visits": 232,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 208,
+              "matched_visits": 184,
+              "recorded_visits": 184,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 196,
+              "matched_visits": 176,
+              "recorded_visits": 176,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 240,
+            "unresolved_endpoint_visits": 16,
+            "unnamed_trigger_visits": 8,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 5,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 305,
+              "matched_visits": 290,
+              "recorded_visits": 290,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 260,
+              "matched_visits": 230,
+              "recorded_visits": 230,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 245,
+              "matched_visits": 220,
+              "recorded_visits": 220,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 300,
+            "unresolved_endpoint_visits": 20,
+            "unnamed_trigger_visits": 10,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        }
+      ],
+      "summary": {
+        "pages": {
+          "expected": 22,
+          "matched": 19,
+          "expected_visits": 305,
+          "matched_visits": 290,
+          "recorded_visits": 290,
+          "extra_visits": 0
+        },
+        "pairs": {
+          "expected": 37,
+          "matched": 31,
+          "expected_visits": 260,
+          "matched_visits": 230,
+          "recorded_visits": 230,
+          "extra_visits": 0
+        },
+        "commands": {
+          "expected": 36,
+          "matched": 31,
+          "expected_visits": 245,
+          "matched_visits": 220,
+          "recorded_visits": 220,
+          "extra_visits": 0
+        },
+        "graph_nodes": 21,
+        "graph_route_groups": 37,
+        "graph_page_visits": 300,
+        "unresolved_endpoint_visits": 20,
+        "unnamed_trigger_visits": 10,
+        "merged_groups": 1,
+        "missed_pages": 1,
+        "split_pages": 1,
+        "unmatched_nodes": 0,
+        "unexpected_pairs": 0,
+        "unexpected_commands": 0
+      },
+      "applications": {
+        "Orders": {
+          "pages": {
+            "expected": 8,
+            "matched": 8,
+            "expected_visits": 130,
+            "matched_visits": 130,
+            "recorded_visits": 130,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 115,
+            "matched_visits": 115,
+            "recorded_visits": 115,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 105,
+            "matched_visits": 105,
+            "recorded_visits": 105,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "list"
+            ],
+            "unconfirmed_entry": [
+              "results"
+            ]
+          },
+          "absent_pairs": [],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 10,
+          "graph_nodes": 8,
+          "graph_route_groups": 15,
+          "graph_page_visits": 130,
+          "truth_page_counts": {
+            "busy": 10,
+            "detail": 20,
+            "find": 15,
+            "home": 40,
+            "list": 25,
+            "preview": 5,
+            "results": 10,
+            "settings": 5
+          },
+          "mapped_page_counts": {
+            "busy": 10,
+            "detail": 20,
+            "find": 15,
+            "home": 40,
+            "list": 25,
+            "preview": 5,
+            "results": 10,
+            "settings": 5
+          },
+          "truth_pair_counts": {
+            "busy -> results": 10,
+            "detail -> list": 15,
+            "detail -> preview": 5,
+            "find -> busy": 10,
+            "find -> home": 5,
+            "home -> find": 10,
+            "home -> list": 10,
+            "home -> settings": 5,
+            "list -> detail": 10,
+            "list -> home": 15,
+            "preview -> detail": 5,
+            "results -> find": 5,
+            "results -> home": 5,
+            "settings -> home": 5
+          },
+          "mapped_pair_counts": {
+            "busy -> results": 10,
+            "detail -> list": 15,
+            "detail -> preview": 5,
+            "find -> busy": 10,
+            "find -> home": 5,
+            "home -> find": 10,
+            "home -> list": 10,
+            "home -> settings": 5,
+            "list -> detail": 10,
+            "list -> home": 15,
+            "preview -> detail": 5,
+            "results -> find": 5,
+            "results -> home": 5,
+            "settings -> home": 5
+          },
+          "missing_named_commands": []
+        },
+        "Stock": {
+          "pages": {
+            "expected": 8,
+            "matched": 7,
+            "expected_visits": 95,
+            "matched_visits": 90,
+            "recorded_visits": 90,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 13,
+            "matched": 11,
+            "expected_visits": 80,
+            "matched_visits": 70,
+            "recorded_visits": 70,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 12,
+            "matched": 11,
+            "expected_visits": 75,
+            "matched_visits": 70,
+            "recorded_visits": 70,
+            "extra_visits": 0
+          },
+          "missed_pages": [
+            "flash"
+          ],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {},
+          "absent_pairs": [
+            "entry -> flash",
+            "flash -> done"
+          ],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 7,
+          "graph_route_groups": 11,
+          "graph_page_visits": 90,
+          "truth_page_counts": {
+            "check": 5,
+            "done": 5,
+            "entry": 10,
+            "flash": 5,
+            "history": 5,
+            "home": 40,
+            "item": 10,
+            "list": 15
+          },
+          "mapped_page_counts": {
+            "check": 5,
+            "done": 5,
+            "entry": 10,
+            "history": 5,
+            "home": 40,
+            "item": 10,
+            "list": 15
+          },
+          "truth_pair_counts": {
+            "check -> item": 5,
+            "done -> home": 5,
+            "entry -> flash": 5,
+            "entry -> home": 5,
+            "flash -> done": 5,
+            "history -> home": 5,
+            "home -> entry": 10,
+            "home -> history": 5,
+            "home -> list": 10,
+            "item -> check": 5,
+            "item -> list": 5,
+            "list -> home": 10,
+            "list -> item": 5
+          },
+          "mapped_pair_counts": {
+            "check -> item": 5,
+            "done -> home": 5,
+            "entry -> home": 5,
+            "history -> home": 5,
+            "home -> entry": 10,
+            "home -> history": 5,
+            "home -> list": 10,
+            "item -> check": 5,
+            "item -> list": 5,
+            "list -> home": 10,
+            "list -> item": 5
+          },
+          "missing_named_commands": [
+            "entry -> flash via submit"
+          ]
+        },
+        "Notes": {
+          "pages": {
+            "expected": 6,
+            "matched": 4,
+            "expected_visits": 80,
+            "matched_visits": 70,
+            "recorded_visits": 70,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 65,
+            "matched_visits": 45,
+            "recorded_visits": 45,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 65,
+            "matched_visits": 45,
+            "recorded_visits": 45,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [
+            [
+              "personal",
+              "work"
+            ]
+          ],
+          "split_pages": {
+            "tags": 2
+          },
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "personal / work"
+            ],
+            "similar_counters": [
+              "tags",
+              "tags"
+            ]
+          },
+          "absent_pairs": [
+            "home -> personal",
+            "home -> work",
+            "personal -> home",
+            "work -> home"
+          ],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 20,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 6,
+          "graph_route_groups": 11,
+          "graph_page_visits": 80,
+          "truth_page_counts": {
+            "edit": 10,
+            "home": 45,
+            "personal": 5,
+            "review": 5,
+            "tags": 10,
+            "work": 5
+          },
+          "mapped_page_counts": {
+            "edit": 10,
+            "home": 45,
+            "review": 5,
+            "tags": 10
+          },
+          "truth_pair_counts": {
+            "edit -> home": 5,
+            "edit -> review": 5,
+            "home -> edit": 10,
+            "home -> personal": 5,
+            "home -> tags": 10,
+            "home -> work": 5,
+            "personal -> home": 5,
+            "review -> home": 5,
+            "tags -> home": 10,
+            "work -> home": 5
+          },
+          "mapped_pair_counts": {
+            "edit -> home": 5,
+            "edit -> review": 5,
+            "home -> edit": 10,
+            "home -> tags": 10,
+            "review -> home": 5,
+            "tags -> home": 10
+          },
+          "missing_named_commands": [
+            "home -> personal via local",
+            "home -> work via work",
+            "personal -> home via return",
+            "work -> home via return"
+          ]
+        }
+      }
+    },
+    "fast": {
+      "sha256": null,
+      "fixtures": {
+        "Orders": "WinForms",
+        "Stock": "WPF",
+        "Notes": "WinForms",
+        "Outside": "WinForms (excluded)"
+      },
+      "methodology": "isolated replay, simulated foreground and pointer, real native controls + UIA, in-process library",
+      "simulated_input": true,
+      "active_seconds": 91.5,
+      "cycles": 2,
+      "total_clicks": 102,
+      "dwell_seconds": 0.35,
+      "independent_databases": 3,
+      "unlisted_maps": 0,
+      "foreign_command_labels": 0,
+      "background_refreshes_excluded": 2,
+      "false_background_links": 0,
+      "input_canaries_found": false,
+      "checkpoints": [
+        {
+          "cycle": 1,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 61,
+              "matched_visits": 58,
+              "recorded_visits": 58,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 52,
+              "matched_visits": 46,
+              "recorded_visits": 47,
+              "extra_visits": 1
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 49,
+              "matched_visits": 44,
+              "recorded_visits": 45,
+              "extra_visits": 1
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 38,
+            "graph_page_visits": 60,
+            "unresolved_endpoint_visits": 4,
+            "unnamed_trigger_visits": 2,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 1,
+            "unexpected_commands": 1
+          },
+          "candidates": {
+            "Orders": 11,
+            "Stock": 3,
+            "Notes": 2
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 2,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 122,
+              "matched_visits": 116,
+              "recorded_visits": 116,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 104,
+              "matched_visits": 92,
+              "recorded_visits": 93,
+              "extra_visits": 1
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 98,
+              "matched_visits": 88,
+              "recorded_visits": 89,
+              "extra_visits": 1
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 38,
+            "graph_page_visits": 120,
+            "unresolved_endpoint_visits": 8,
+            "unnamed_trigger_visits": 4,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 1,
+            "unexpected_commands": 1
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        }
+      ],
+      "summary": {
+        "pages": {
+          "expected": 22,
+          "matched": 19,
+          "expected_visits": 122,
+          "matched_visits": 116,
+          "recorded_visits": 116,
+          "extra_visits": 0
+        },
+        "pairs": {
+          "expected": 37,
+          "matched": 31,
+          "expected_visits": 104,
+          "matched_visits": 92,
+          "recorded_visits": 93,
+          "extra_visits": 1
+        },
+        "commands": {
+          "expected": 36,
+          "matched": 31,
+          "expected_visits": 98,
+          "matched_visits": 88,
+          "recorded_visits": 89,
+          "extra_visits": 1
+        },
+        "graph_nodes": 21,
+        "graph_route_groups": 38,
+        "graph_page_visits": 120,
+        "unresolved_endpoint_visits": 8,
+        "unnamed_trigger_visits": 4,
+        "merged_groups": 1,
+        "missed_pages": 1,
+        "split_pages": 1,
+        "unmatched_nodes": 0,
+        "unexpected_pairs": 1,
+        "unexpected_commands": 1
+      },
+      "applications": {
+        "Orders": {
+          "pages": {
+            "expected": 8,
+            "matched": 8,
+            "expected_visits": 52,
+            "matched_visits": 52,
+            "recorded_visits": 52,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 46,
+            "matched_visits": 46,
+            "recorded_visits": 46,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 42,
+            "matched_visits": 42,
+            "recorded_visits": 42,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "list"
+            ],
+            "unconfirmed_entry": [
+              "results"
+            ]
+          },
+          "absent_pairs": [],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 4,
+          "graph_nodes": 8,
+          "graph_route_groups": 15,
+          "graph_page_visits": 52,
+          "truth_page_counts": {
+            "busy": 4,
+            "detail": 8,
+            "find": 6,
+            "home": 16,
+            "list": 10,
+            "preview": 2,
+            "results": 4,
+            "settings": 2
+          },
+          "mapped_page_counts": {
+            "busy": 4,
+            "detail": 8,
+            "find": 6,
+            "home": 16,
+            "list": 10,
+            "preview": 2,
+            "results": 4,
+            "settings": 2
+          },
+          "truth_pair_counts": {
+            "busy -> results": 4,
+            "detail -> list": 6,
+            "detail -> preview": 2,
+            "find -> busy": 4,
+            "find -> home": 2,
+            "home -> find": 4,
+            "home -> list": 4,
+            "home -> settings": 2,
+            "list -> detail": 4,
+            "list -> home": 6,
+            "preview -> detail": 2,
+            "results -> find": 2,
+            "results -> home": 2,
+            "settings -> home": 2
+          },
+          "mapped_pair_counts": {
+            "busy -> results": 4,
+            "detail -> list": 6,
+            "detail -> preview": 2,
+            "find -> busy": 4,
+            "find -> home": 2,
+            "home -> find": 4,
+            "home -> list": 4,
+            "home -> settings": 2,
+            "list -> detail": 4,
+            "list -> home": 6,
+            "preview -> detail": 2,
+            "results -> find": 2,
+            "results -> home": 2,
+            "settings -> home": 2
+          },
+          "missing_named_commands": []
+        },
+        "Stock": {
+          "pages": {
+            "expected": 8,
+            "matched": 7,
+            "expected_visits": 38,
+            "matched_visits": 36,
+            "recorded_visits": 36,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 13,
+            "matched": 11,
+            "expected_visits": 32,
+            "matched_visits": 28,
+            "recorded_visits": 29,
+            "extra_visits": 1
+          },
+          "commands": {
+            "expected": 12,
+            "matched": 11,
+            "expected_visits": 30,
+            "matched_visits": 28,
+            "recorded_visits": 29,
+            "extra_visits": 1
+          },
+          "missed_pages": [
+            "flash"
+          ],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {},
+          "absent_pairs": [
+            "entry -> flash",
+            "flash -> done"
+          ],
+          "unexpected_pairs": [
+            "entry -> done"
+          ],
+          "unexpected_commands": [
+            "entry -> done via submit"
+          ],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 7,
+          "graph_route_groups": 12,
+          "graph_page_visits": 36,
+          "truth_page_counts": {
+            "check": 2,
+            "done": 2,
+            "entry": 4,
+            "flash": 2,
+            "history": 2,
+            "home": 16,
+            "item": 4,
+            "list": 6
+          },
+          "mapped_page_counts": {
+            "check": 2,
+            "done": 2,
+            "entry": 4,
+            "history": 2,
+            "home": 16,
+            "item": 4,
+            "list": 6
+          },
+          "truth_pair_counts": {
+            "check -> item": 2,
+            "done -> home": 2,
+            "entry -> flash": 2,
+            "entry -> home": 2,
+            "flash -> done": 2,
+            "history -> home": 2,
+            "home -> entry": 4,
+            "home -> history": 2,
+            "home -> list": 4,
+            "item -> check": 2,
+            "item -> list": 2,
+            "list -> home": 4,
+            "list -> item": 2
+          },
+          "mapped_pair_counts": {
+            "check -> item": 2,
+            "done -> home": 2,
+            "entry -> done": 1,
+            "entry -> home": 2,
+            "history -> home": 2,
+            "home -> entry": 4,
+            "home -> history": 2,
+            "home -> list": 4,
+            "item -> check": 2,
+            "item -> list": 2,
+            "list -> home": 4,
+            "list -> item": 2
+          },
+          "missing_named_commands": [
+            "entry -> flash via submit"
+          ]
+        },
+        "Notes": {
+          "pages": {
+            "expected": 6,
+            "matched": 4,
+            "expected_visits": 32,
+            "matched_visits": 28,
+            "recorded_visits": 28,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 26,
+            "matched_visits": 18,
+            "recorded_visits": 18,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 26,
+            "matched_visits": 18,
+            "recorded_visits": 18,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [
+            [
+              "personal",
+              "work"
+            ]
+          ],
+          "split_pages": {
+            "tags": 2
+          },
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "personal / work"
+            ],
+            "similar_counters": [
+              "tags",
+              "tags"
+            ]
+          },
+          "absent_pairs": [
+            "home -> personal",
+            "home -> work",
+            "personal -> home",
+            "work -> home"
+          ],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 8,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 6,
+          "graph_route_groups": 11,
+          "graph_page_visits": 32,
+          "truth_page_counts": {
+            "edit": 4,
+            "home": 18,
+            "personal": 2,
+            "review": 2,
+            "tags": 4,
+            "work": 2
+          },
+          "mapped_page_counts": {
+            "edit": 4,
+            "home": 18,
+            "review": 2,
+            "tags": 4
+          },
+          "truth_pair_counts": {
+            "edit -> home": 2,
+            "edit -> review": 2,
+            "home -> edit": 4,
+            "home -> personal": 2,
+            "home -> tags": 4,
+            "home -> work": 2,
+            "personal -> home": 2,
+            "review -> home": 2,
+            "tags -> home": 4,
+            "work -> home": 2
+          },
+          "mapped_pair_counts": {
+            "edit -> home": 2,
+            "edit -> review": 2,
+            "home -> edit": 4,
+            "home -> tags": 4,
+            "review -> home": 2,
+            "tags -> home": 4
+          },
+          "missing_named_commands": [
+            "home -> personal via local",
+            "home -> work via work",
+            "personal -> home via return",
+            "work -> home via return"
+          ]
+        }
+      }
+    }
+  },
+  "dedicated_device": {
+    "machine": "LG",
+    "run": {
+      "sha256": "d504b18bf655d9264ae7f4a6094512ba6d7f7155f40394362b1a068f5e5a67d3",
+      "fixtures": {
+        "Orders": "WinForms",
+        "Stock": "WPF",
+        "Notes": "WinForms",
+        "Outside": "WinForms (excluded)"
+      },
+      "methodology": "real foreground pointer + native events + UIA + read-only MCP",
+      "simulated_input": false,
+      "active_seconds": 313.2,
+      "cycles": 3,
+      "total_clicks": 153,
+      "dwell_seconds": 1.2,
+      "independent_databases": 3,
+      "unlisted_maps": 0,
+      "foreign_command_labels": 0,
+      "background_refreshes_excluded": 3,
+      "false_background_links": 0,
+      "input_canaries_found": false,
+      "checkpoints": [
+        {
+          "cycle": 1,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 61,
+              "matched_visits": 58,
+              "recorded_visits": 58,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 52,
+              "matched_visits": 46,
+              "recorded_visits": 46,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 49,
+              "matched_visits": 44,
+              "recorded_visits": 44,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 60,
+            "unresolved_endpoint_visits": 4,
+            "unnamed_trigger_visits": 2,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 11,
+            "Stock": 3,
+            "Notes": 2
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 2,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 122,
+              "matched_visits": 116,
+              "recorded_visits": 116,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 104,
+              "matched_visits": 92,
+              "recorded_visits": 92,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 98,
+              "matched_visits": 88,
+              "recorded_visits": 88,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 120,
+            "unresolved_endpoint_visits": 8,
+            "unnamed_trigger_visits": 4,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        },
+        {
+          "cycle": 3,
+          "summary": {
+            "pages": {
+              "expected": 22,
+              "matched": 19,
+              "expected_visits": 183,
+              "matched_visits": 174,
+              "recorded_visits": 174,
+              "extra_visits": 0
+            },
+            "pairs": {
+              "expected": 37,
+              "matched": 31,
+              "expected_visits": 156,
+              "matched_visits": 138,
+              "recorded_visits": 138,
+              "extra_visits": 0
+            },
+            "commands": {
+              "expected": 36,
+              "matched": 31,
+              "expected_visits": 147,
+              "matched_visits": 132,
+              "recorded_visits": 132,
+              "extra_visits": 0
+            },
+            "graph_nodes": 21,
+            "graph_route_groups": 37,
+            "graph_page_visits": 180,
+            "unresolved_endpoint_visits": 12,
+            "unnamed_trigger_visits": 6,
+            "merged_groups": 1,
+            "missed_pages": 1,
+            "split_pages": 1,
+            "unmatched_nodes": 0,
+            "unexpected_pairs": 0,
+            "unexpected_commands": 0
+          },
+          "candidates": {
+            "Orders": 26,
+            "Stock": 16,
+            "Notes": 13
+          },
+          "ignored_background_refresh": true,
+          "app_pages": {
+            "Orders": 8,
+            "Stock": 7,
+            "Notes": 6
+          }
+        }
+      ],
+      "summary": {
+        "pages": {
+          "expected": 22,
+          "matched": 19,
+          "expected_visits": 183,
+          "matched_visits": 174,
+          "recorded_visits": 174,
+          "extra_visits": 0
+        },
+        "pairs": {
+          "expected": 37,
+          "matched": 31,
+          "expected_visits": 156,
+          "matched_visits": 138,
+          "recorded_visits": 138,
+          "extra_visits": 0
+        },
+        "commands": {
+          "expected": 36,
+          "matched": 31,
+          "expected_visits": 147,
+          "matched_visits": 132,
+          "recorded_visits": 132,
+          "extra_visits": 0
+        },
+        "graph_nodes": 21,
+        "graph_route_groups": 37,
+        "graph_page_visits": 180,
+        "unresolved_endpoint_visits": 12,
+        "unnamed_trigger_visits": 6,
+        "merged_groups": 1,
+        "missed_pages": 1,
+        "split_pages": 1,
+        "unmatched_nodes": 0,
+        "unexpected_pairs": 0,
+        "unexpected_commands": 0
+      },
+      "applications": {
+        "Orders": {
+          "pages": {
+            "expected": 8,
+            "matched": 8,
+            "expected_visits": 78,
+            "matched_visits": 78,
+            "recorded_visits": 78,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 69,
+            "matched_visits": 69,
+            "recorded_visits": 69,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 14,
+            "matched": 14,
+            "expected_visits": 63,
+            "matched_visits": 63,
+            "recorded_visits": 63,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "list"
+            ],
+            "unconfirmed_entry": [
+              "results"
+            ]
+          },
+          "absent_pairs": [],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 6,
+          "graph_nodes": 8,
+          "graph_route_groups": 15,
+          "graph_page_visits": 78,
+          "truth_page_counts": {
+            "busy": 6,
+            "detail": 12,
+            "find": 9,
+            "home": 24,
+            "list": 15,
+            "preview": 3,
+            "results": 6,
+            "settings": 3
+          },
+          "mapped_page_counts": {
+            "busy": 6,
+            "detail": 12,
+            "find": 9,
+            "home": 24,
+            "list": 15,
+            "preview": 3,
+            "results": 6,
+            "settings": 3
+          },
+          "truth_pair_counts": {
+            "busy -> results": 6,
+            "detail -> list": 9,
+            "detail -> preview": 3,
+            "find -> busy": 6,
+            "find -> home": 3,
+            "home -> find": 6,
+            "home -> list": 6,
+            "home -> settings": 3,
+            "list -> detail": 6,
+            "list -> home": 9,
+            "preview -> detail": 3,
+            "results -> find": 3,
+            "results -> home": 3,
+            "settings -> home": 3
+          },
+          "mapped_pair_counts": {
+            "busy -> results": 6,
+            "detail -> list": 9,
+            "detail -> preview": 3,
+            "find -> busy": 6,
+            "find -> home": 3,
+            "home -> find": 6,
+            "home -> list": 6,
+            "home -> settings": 3,
+            "list -> detail": 6,
+            "list -> home": 9,
+            "preview -> detail": 3,
+            "results -> find": 3,
+            "results -> home": 3,
+            "settings -> home": 3
+          },
+          "missing_named_commands": []
+        },
+        "Stock": {
+          "pages": {
+            "expected": 8,
+            "matched": 7,
+            "expected_visits": 57,
+            "matched_visits": 54,
+            "recorded_visits": 54,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 13,
+            "matched": 11,
+            "expected_visits": 48,
+            "matched_visits": 42,
+            "recorded_visits": 42,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 12,
+            "matched": 11,
+            "expected_visits": 45,
+            "matched_visits": 42,
+            "recorded_visits": 42,
+            "extra_visits": 0
+          },
+          "missed_pages": [
+            "flash"
+          ],
+          "merged_groups": [],
+          "split_pages": {},
+          "unmatched_nodes": [],
+          "review_flags": {},
+          "absent_pairs": [
+            "entry -> flash",
+            "flash -> done"
+          ],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 0,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 7,
+          "graph_route_groups": 11,
+          "graph_page_visits": 54,
+          "truth_page_counts": {
+            "check": 3,
+            "done": 3,
+            "entry": 6,
+            "flash": 3,
+            "history": 3,
+            "home": 24,
+            "item": 6,
+            "list": 9
+          },
+          "mapped_page_counts": {
+            "check": 3,
+            "done": 3,
+            "entry": 6,
+            "history": 3,
+            "home": 24,
+            "item": 6,
+            "list": 9
+          },
+          "truth_pair_counts": {
+            "check -> item": 3,
+            "done -> home": 3,
+            "entry -> flash": 3,
+            "entry -> home": 3,
+            "flash -> done": 3,
+            "history -> home": 3,
+            "home -> entry": 6,
+            "home -> history": 3,
+            "home -> list": 6,
+            "item -> check": 3,
+            "item -> list": 3,
+            "list -> home": 6,
+            "list -> item": 3
+          },
+          "mapped_pair_counts": {
+            "check -> item": 3,
+            "done -> home": 3,
+            "entry -> home": 3,
+            "history -> home": 3,
+            "home -> entry": 6,
+            "home -> history": 3,
+            "home -> list": 6,
+            "item -> check": 3,
+            "item -> list": 3,
+            "list -> home": 6,
+            "list -> item": 3
+          },
+          "missing_named_commands": [
+            "entry -> flash via submit"
+          ]
+        },
+        "Notes": {
+          "pages": {
+            "expected": 6,
+            "matched": 4,
+            "expected_visits": 48,
+            "matched_visits": 42,
+            "recorded_visits": 42,
+            "extra_visits": 0
+          },
+          "pairs": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 39,
+            "matched_visits": 27,
+            "recorded_visits": 27,
+            "extra_visits": 0
+          },
+          "commands": {
+            "expected": 10,
+            "matched": 6,
+            "expected_visits": 39,
+            "matched_visits": 27,
+            "recorded_visits": 27,
+            "extra_visits": 0
+          },
+          "missed_pages": [],
+          "merged_groups": [
+            [
+              "personal",
+              "work"
+            ]
+          ],
+          "split_pages": {
+            "tags": 2
+          },
+          "unmatched_nodes": [],
+          "review_flags": {
+            "multiple_entries": [
+              "personal / work"
+            ],
+            "similar_counters": [
+              "tags",
+              "tags"
+            ]
+          },
+          "absent_pairs": [
+            "home -> personal",
+            "home -> work",
+            "personal -> home",
+            "work -> home"
+          ],
+          "unexpected_pairs": [],
+          "unexpected_commands": [],
+          "unresolved_endpoint_visits": 12,
+          "unnamed_trigger_visits": 0,
+          "graph_nodes": 6,
+          "graph_route_groups": 11,
+          "graph_page_visits": 48,
+          "truth_page_counts": {
+            "edit": 6,
+            "home": 27,
+            "personal": 3,
+            "review": 3,
+            "tags": 6,
+            "work": 3
+          },
+          "mapped_page_counts": {
+            "edit": 6,
+            "home": 27,
+            "review": 3,
+            "tags": 6
+          },
+          "truth_pair_counts": {
+            "edit -> home": 3,
+            "edit -> review": 3,
+            "home -> edit": 6,
+            "home -> personal": 3,
+            "home -> tags": 6,
+            "home -> work": 3,
+            "personal -> home": 3,
+            "review -> home": 3,
+            "tags -> home": 6,
+            "work -> home": 3
+          },
+          "mapped_pair_counts": {
+            "edit -> home": 3,
+            "edit -> review": 3,
+            "home -> edit": 6,
+            "home -> tags": 6,
+            "review -> home": 3,
+            "tags -> home": 6
+          },
+          "missing_named_commands": [
+            "home -> personal via local",
+            "home -> work via work",
+            "personal -> home via return",
+            "work -> home via return"
+          ]
+        }
+      }
+    }
+  }
+}

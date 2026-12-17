@@ -9,14 +9,16 @@ from PyInstaller import isolated
 
 @isolated.decorate
 def prepare_windows_type_library():
-    from pywinauto.uia_defines import IUIA
-    IUIA()
+    # Generate the COM type definitions without opening an interactive desktop.
+    from comtypes.client import GetModule
+    GetModule("UIAutomationCore.dll")
 
 
 prepare_windows_type_library()
 
 ROOT = Path(SPECPATH).parent
 datas = collect_data_files("rapidocr")
+datas.append((str(ROOT / "examples" / "OrderLookup.template.json"), "examples"))
 datas.append((str(ROOT / "desktop_core" / "locales"), "desktop_core/locales"))
 datas.append((str(ROOT / "desktop_core" / "ocr_models"), "desktop_core/ocr_models"))
 datas.append((str(ROOT / "LICENSE"), "licenses/WindowsDesktopDelta"))
@@ -24,6 +26,8 @@ python_license = Path(sys.base_prefix) / "LICENSE.txt"
 if python_license.is_file():
     datas.append((str(python_license), "licenses/Python"))
 for dist in distributions():
+    if dist.metadata["Name"] == "windows-desktop-delta-mcp":
+        continue  # project LICENSE is copied once from the source tree above
     for entry in dist.files or ():
         name = entry.name.lower()
         if name.startswith(("license", "licence", "copying", "notice", "model_licenses")):

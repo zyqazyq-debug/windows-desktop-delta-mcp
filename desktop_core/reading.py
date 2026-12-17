@@ -58,10 +58,10 @@ def find_matches(observation, query, role, root_id, exact):
             continue
         if folded_role and node.role.casefold() != folded_role:
             continue
-        label = node.text or ""
-        folded = label.casefold()
-        if folded_query and (folded_query not in folded or (exact and folded != folded_query)):
-            continue
+        if folded_query:
+            labels = ((node.text or "").casefold(), node.locator.get("name", "").casefold())
+            if not any((folded_query == label if exact else folded_query in label) for label in labels):
+                continue
         matches.append(node)
     return matches
 

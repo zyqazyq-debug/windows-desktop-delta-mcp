@@ -1,0 +1,65 @@
+{
+  "scope": "source process CPU incl. Python harness, single core. Private desktop, simulated foreground and no input. Stable window after warmup. Excludes fixtures, packaged GUI, OCR and HTTP.",
+  "periods": [
+    {
+      "state": "paused",
+      "seconds": 26,
+      "process_cpu_ms": 15.62,
+      "single_core_percent": 0.06,
+      "ui_reads": 0,
+      "new_visits": 0,
+      "bytes_growth": 0,
+      "byte_total": 176128,
+      "median_read_ms": null,
+      "max_read_ms": null
+    },
+    {
+      "state": "outside",
+      "seconds": 26,
+      "process_cpu_ms": 62.5,
+      "single_core_percent": 0.24,
+      "ui_reads": 0,
+      "new_visits": 0,
+      "bytes_growth": 0,
+      "byte_total": 176128,
+      "median_read_ms": null,
+      "max_read_ms": null
+    },
+    {
+      "state": "Orders",
+      "seconds": 26,
+      "process_cpu_ms": 437.5,
+      "single_core_percent": 1.683,
+      "ui_reads": 20,
+      "new_visits": 0,
+      "bytes_growth": 0,
+      "byte_total": 176128,
+      "median_read_ms": 46.5,
+      "max_read_ms": 63.5
+    },
+    {
+      "state": "Stock",
+      "seconds": 26,
+      "process_cpu_ms": 234.38,
+      "single_core_percent": 0.901,
+      "ui_reads": 20,
+      "new_visits": 0,
+      "bytes_growth": 0,
+      "byte_total": 176128,
+      "median_read_ms": 42.57,
+      "max_read_ms": 44.54
+    },
+    {
+      "state": "Notes",
+      "seconds": 26,
+      "process_cpu_ms": 343.75,
+      "single_core_percent": 1.322,
+      "ui_reads": 20,
+      "new_visits": 0,
+      "bytes_growth": 0,
+      "byte_total": 176128,
+      "median_read_ms": 43.06,
+      "max_read_ms": 53
+    }
+  ]
+}

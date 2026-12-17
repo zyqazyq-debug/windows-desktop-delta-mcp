@@ -107,7 +107,7 @@ def overwrite_button(view):
     return dialog_button(view, win32con.IDYES, {"yes", "是", "是(y)", "да", "oui"})
 
 
-async def smoke(visual=False, url=None):
+async def smoke(visual=False, url=None, exe=None):
     with TemporaryDirectory() as directory:
         folder = Path(directory)
         output = folder / "fixture.txt"
@@ -132,7 +132,10 @@ async def smoke(visual=False, url=None):
             # Windows virtual environment launchers can create an interpreter child.
             import win32process
             assert win32process.GetWindowThreadProcessId(owner["hwnd"])[1] == owner["pid"]
-            params = StdioServerParameters(command=sys.executable, args=["-m", "desktop_core.mcp_server"])
+            if exe:
+                params = StdioServerParameters(command=str(Path(exe).resolve()), args=["--mcp"])
+            else:
+                params = StdioServerParameters(command=sys.executable, args=["-m", "desktop_core.mcp_server"])
             transport = streamable_http_client(url) if url else stdio_client(params)
             async with transport as streams:
                 read, write = streams[:2]
@@ -315,9 +318,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fixture", type=Path)
     parser.add_argument("--visual", action="store_true")
-    parser.add_argument("--url", help="Test an already-running Streamable HTTP server")
+    transport = parser.add_mutually_exclusive_group()
+    transport.add_argument("--url", help="Test an already-running Streamable HTTP server")
+    transport.add_argument("--exe", type=Path, help="Run the packaged server over stdio")
     options = parser.parse_args()
     if options.fixture:
         fixture(options.fixture, visual=options.visual)
     else:
-        asyncio.run(smoke(visual=options.visual, url=options.url))
+        asyncio.run(smoke(visual=options.visual, url=options.url, exe=options.exe))

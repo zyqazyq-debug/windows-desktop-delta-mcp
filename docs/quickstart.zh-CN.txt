@@ -1,0 +1,87 @@
+Windows Desktop Delta MCP 0.4.0a5 · Windows x64 预览版
+
+启动与停止
+
+双击 WindowsDesktopDelta.exe 打开 GUI。新配置默认只读，已有用户先看窗口顶部的权限。
+要切换权限或端口，请停止服务，等按钮变成「启动服务」后再修改并启动。
+最小化可继续运行。关闭窗口会停止这份 HTTP 服务。停止服务不会撤销已发出的动作。
+本地学习可在「页面地图」里暂停。独立的 stdio 进程由对应客户端控制。
+
+配对本机 Codex
+
+1. 把 EXE 放在固定目录。先关闭已打开的 GUI，在 PowerShell 运行 .\WindowsDesktopDelta.exe --paired
+2. 点「复制 Codex 配置」，把配置段添加到当前用户的 ~/.codex/config.toml。只需一次。
+   已配置 windows-desktop-delta 时更新原段。不要把认证信息放入对话、全局记忆或项目文件。
+3. 新开会话。默认配对地址为 http://127.0.0.1:17867/active/mcp ，协议为 Streamable HTTP。
+   工具和初始化指引随权限变化。若客户端缓存旧工具，请重新连接。更换路径或端口后更新配置。
+4. 同一 Windows 用户再次启动 GUI 时沿用配对。请只给可信客户端使用本机认证辅助命令。
+   脚本示例为 .\examples\Invoke-DesktopRecipe.ps1 -PairedExe .\WindowsDesktopDelta.exe -ListMaps
+
+未配对的本机客户端
+
+首次直接双击且未配对时，点「复制接入提示词」即可取得当前连接参数。
+只读默认地址为 http://127.0.0.1:17867/read-only/mcp 。切换模式后更新专用地址。
+未配对时同机其他程序也能访问已开放的工具。请勿转发端口。
+
+在目标电脑的 Windows 用户桌面使用
+
+只读或完整模式先调用 desktop_overview(context_only=true)。返回 unavailable 时停止桌面操作。
+对于异步页面，先读目标窗口，再将 inspect_window 的 version 传给 wait_for_control_change 的
+since_version。指定唯一的 ready_text 和 settle_ms，等 settled=true 后再核实实际结果。
+仅运行已绑定任务时，先用 list_tasks 和 task_windows 检查任务与目标，超时先查 read_task_status。
+详细参数、超时原因和复验方法见 docs/settled-reads.zh-CN.md。
+
+不接管鼠标，先在本机预演一条规则
+
+单文件即可。在 EXE 所在目录的 PowerShell 运行下面的命令。
+
+.\WindowsDesktopDelta.exe --preview --demo --case multi --steps | ConvertFrom-Json
+
+预演只解释虚构订单规则中的一个分支，executed 应为 False。可把 multi 换成 empty。
+即便路径有效，也不表示当前电脑已登记任务或窗口可操作。
+
+需要测试实际操作时
+
+在解压后的便携包根目录打开 PowerShell。使用 GitHub 源码包时，先把同版 EXE 放到源码根目录。
+
+.\examples\Test-DesktopDelta.ps1 -Exe .\WindowsDesktopDelta.exe
+
+使用随包目录结构时可以省略 -Exe 和后面的路径。
+演示使用系统 .NET Framework 4.x 编译器。只对新建的合成订单窗口使用 UI 自动化。
+选空闲桌面运行，会短暂出现测试窗口。它使用临时配置和 stdio，无需安装 Python、开端口或连接模型。
+预期验证五条路径并完成七个重放场景。其中两个应安全停止，重号和未知页面都不应猜测操作。
+
+想让自己的软件逐步形成任务
+
+在「页面地图」里选一个正在运行的程序，点「添加软件」。再用同样的方式添加其他软件。
+启动器可以最小化。它只观察名单内当前处于前台的软件，切换程序后从新的一段开始。
+地图分别保存在本机。重启后沿用名单和暂停状态。「全部继续」不会打开单独暂停的软件。
+页面标签和控件标识可能带业务信息。只添加有权限学习的软件，避开含敏感资料的窗口。
+关闭 MCP 服务不等于暂停学习。停止记录请点「全部暂停」或退出启动器。
+在名单中点选应用查看地图。展开页面查看来路和控件。「多个入口」可能需要核对业务含义。
+同一布局有多个入口时，选中应用并勾选「核对入口与页内标题」，再走一次相关路径。
+默认不比对。开启后，仅当页内上方一处候选标题两次都与刚使用过的命令完全一致，才记录匹配关系。
+页面出现不同标题时展开查看各自来路。相关路径会暂停生成可执行草稿。历史入口不能证明当前页面身份。
+数字尾标相近的记录会列出变体数量和累计访问次数，原始标识、历史与已验证规则保持不变。
+看到「疑似漏过渡页」时，展开页面核对可能经过的页面。相关命令暂停生成新草稿。
+「移出名单」只停止跟踪。要删除该应用的地图及草稿，先暂停它，再点「清除地图」并确认。
+
+在一个应用内重复演示同一条路径至少两次，等界面稳定后再操作。选中该应用，再打开任务库。
+任务库 → 学习草稿 → 检查选择条件、输入参数和结果判断 → 复制草稿。
+先用测试数据验证。验证会在目标窗口执行实际操作。确认结果后，单独登记任务。
+日常运行切到「仅运行已绑定任务」。一项任务使用一个 UUID，断线恢复时不要换号重发。
+
+用过旧版
+
+先关闭相关 GUI 和 stdio 实例，备份 %LOCALAPPDATA%\Windows Desktop Delta\ 。
+规则回滚只切换绑定。退回旧程序前应使用升级前备份，并核对备份之后的执行记录。
+
+docs\preview-0.4.md          物流示例、遮挡测试和配对脚本复现
+docs\entry-checks.zh-CN.md    新版实测、预演和学习范围
+docs\workflows.zh-CN.md       操作、脚本、字段和版本管理
+docs\learning-atlas.zh-CN.html       可离线打开的交互地图，查看漏记、合并和误连
+docs\learning-study.zh-CN.md         六阶段续学、跳转耗时与后台观察开销
+docs\multi-app-validation.zh-CN.md   多软件地图的测试条件、数据和局限
+docs\rc1-validation.zh-CN.md         早期单应用和任务验证记录
+examples\Invoke-DesktopRecipe.ps1  日常 PowerShell 客户端
+SHA256SUMS.txt               文件校验值

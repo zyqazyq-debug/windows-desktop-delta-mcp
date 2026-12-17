@@ -1,0 +1,76 @@
+{
+  "exe_sha256": "d3c52893661d91d92a74596d39846426b817b87b05da7fe6bc36bad10a17434a",
+  "simulated_training_input": true,
+  "execution": "packaged MCP over stdio",
+  "task_key": "parcel.track",
+  "learn": {
+    "order": "1042",
+    "pages": [
+      "list",
+      "details",
+      "tracking",
+      "list",
+      "details",
+      "tracking"
+    ],
+    "page_count": 3,
+    "edges": 3,
+    "candidates_after_first_pass": 0,
+    "observations": 2,
+    "verifies": "navigation_only",
+    "clicks": [
+      "openOrder",
+      "trackParcel",
+      "backToList",
+      "openOrder",
+      "trackParcel"
+    ],
+    "steps": [
+      "Open order",
+      "Track parcel"
+    ]
+  },
+  "verify": {
+    "order": "2087",
+    "pages": [
+      "list",
+      "details",
+      "tracking"
+    ],
+    "status": "verified",
+    "steps_verified": 2,
+    "clicks": [
+      "openOrder",
+      "trackParcel"
+    ],
+    "binding": "bound"
+  },
+  "replay": {
+    "order": "7316",
+    "pages": [
+      "list",
+      "details",
+      "tracking"
+    ],
+    "status": "verified",
+    "steps_verified": 2,
+    "clicks": [
+      "openOrder",
+      "trackParcel"
+    ]
+  },
+  "same_request": {
+    "status": "verified",
+    "extra_clicks": 0
+  },
+  "status_after_restart": "verified",
+  "unknown_layout": {
+    "order": "9000",
+    "status": "no_match",
+    "buttons": [
+      "Open order",
+      "Open order"
+    ],
+    "clicks": []
+  }
+}
